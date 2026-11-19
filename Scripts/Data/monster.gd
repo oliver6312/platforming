@@ -63,13 +63,12 @@ func to_save_data() -> Dictionary:
 	var move_paths: Array[String] = []
 	
 	for move in moves:
-		print("for move in moves")
+
 		if move != null and move.resource != null:
-			print("appended move resource")
+
 			move_paths.append(move.resource.resource_path)
 
-	print("move_paths")
-	print(move_paths)
+
 	return{
 		"monster_name": nickname,
 		"species": species.resource_path,
@@ -84,7 +83,7 @@ static func from_save_data(data: Dictionary) -> Monster:
 	monster.current_hp = data.get("current_hp", 0) 
 	
 	var species_path = data.get("species", "")
-	print("Loading species: ", species_path)
+
 	if species_path != "":
 		monster.species = load(species_path) as SpeciesResource
 	if monster.species == null:
@@ -92,13 +91,13 @@ static func from_save_data(data: Dictionary) -> Monster:
 		return null
 	
 	var move_paths = data.get("move", [])
-	print("look here idiot")
+
 	print(move_paths)
 	
 	for path in move_paths:
 		var move_resource = load(path) as MoveResource
 		if move_resource != null:
-			print("loaded move resource")
+
 			var move := Move.new()
 			move.resource = move_resource
 			monster.moves.append(move)

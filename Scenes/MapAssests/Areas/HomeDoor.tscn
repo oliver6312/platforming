@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dq1jah5ij5ys0"]
+
+[ext_resource type="Script" uid="uid://c61iu3uidy07p" path="res://Scripts/Areas/home_door.gd" id="1_iwnad"]
+[ext_resource type="Texture2D" uid="uid://ceitnuvqkx3w4" path="res://Sprites/Terrain/Door1.png" id="1_vh7fg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vh7fg"]
+size = Vector2(24, 48)
+
+[node name="HomeDoor" type="Area2D" unique_id=1938650]
+script = ExtResource("1_iwnad")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1264438018]
+position = Vector2(0, -32)
+texture = ExtResource("1_vh7fg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1564238346]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_vh7fg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
