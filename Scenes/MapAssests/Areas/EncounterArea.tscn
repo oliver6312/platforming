@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cwyd14blcsdnl"]
+
+[ext_resource type="Script" uid="uid://gpiqtk4l3qvv" path="res://Scripts/Areas/encounter_area.gd" id="1_nf1yh"]
+[ext_resource type="Texture2D" uid="uid://olshlhhh8p3e" path="res://Sprites/Terrain/ForestTerrain/Grass.png" id="2_3cggf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_te1eh"]
+size = Vector2(42, 10)
+
+[node name="EncounterArea" type="Area2D" unique_id=1029469246]
+script = ExtResource("1_nf1yh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2036660763]
+position = Vector2(0, -16)
+texture = ExtResource("2_3cggf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1473042913]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_te1eh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

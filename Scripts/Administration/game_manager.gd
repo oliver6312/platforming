@@ -46,11 +46,8 @@ func _ready():
 	Events.request_challenge_npc.connect(_start_challenge)
 	Events.request_end_battle.connect(handle_end_battle)
 
-#	var species_intaxilote = preload("res://content/species/Intaxilote.tres")
 	var species_umimmak = preload("res://content/species/Umimmak.tres")
-#	var species_stjerne = preload("res://content/species/Stjerne.tres")
 	var species_uppik = preload("res://content/species/Uppik.tres")
-#	var species_ritari = preload("res://content/species/Ritari.tres")
 	var species_natseq = preload("res://content/Species/Natseq.tres")
 
 	print_machine()
