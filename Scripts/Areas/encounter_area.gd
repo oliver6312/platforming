@@ -12,9 +12,7 @@ extends Area2D
 func _ready() -> void:
 	#50% chance to not work
 	collision_shape_2d.disabled = true
-	wild_sphere.hide()
-	if GameManager.monster_escaped:
-		wild_sphere.show()
+
 	await get_tree().create_timer(2.2).timeout
 	collision_shape_2d.disabled = false
 
