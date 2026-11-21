@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://gpiqtk4l3qvv" path="res://Scripts/Areas/encounter_area.gd" id="1_nf1yh"]
 [ext_resource type="Texture2D" uid="uid://olshlhhh8p3e" path="res://Sprites/Terrain/ForestTerrain/Grass.png" id="2_3cggf"]
+[ext_resource type="PackedScene" uid="uid://bafhd5r4e0ygf" path="res://Scenes/MapAssests/Areas/WildSphere.tscn" id="3_3cggf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_te1eh"]
 size = Vector2(42, 10)
@@ -17,5 +18,7 @@ texture = ExtResource("2_3cggf")
 visible = false
 position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_te1eh")
+
+[node name="WildSphere" parent="." unique_id=1485888133 instance=ExtResource("3_3cggf")]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

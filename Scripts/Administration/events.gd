@@ -9,7 +9,6 @@ signal request_quit
 signal request_log
 signal request_move_by_index
 signal move_button_pressed
-signal request_end_battle
 
 # Module
 signal update_all_monsters

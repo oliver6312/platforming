@@ -107,8 +107,11 @@ func check_game_end():
 		for i in battle_state.all_battle_monsters:
 			if battle_state.all_opponent_monsters.has(i):
 				n += 1
+				GameManager.wild_escaping_monster = i
 		if n == 1:
-			print("its trying to escape!")
+			GameManager.monster_escaped = true
+			Events.game_over.emit(true, true)
+			return true
 	var opponent_monsters_remaining = battle_state.all_opponent_monsters.any(
 		func(monster): return battle_state.all_battle_monsters.has(monster)
 	)
@@ -118,12 +121,12 @@ func check_game_end():
 	
 	if !opponent_monsters_remaining:
 		print("win game")
-		Events.game_over.emit(true)
+		Events.game_over.emit(true, false)
 		return true
 	
 	if !player_monsters_remaining:
 		print("lose game")
-		Events.game_over.emit(false)
+		Events.game_over.emit(false, false)
 		return true
 	print(battle_state.all_opponent_monsters)
 	print(battle_state.all_battle_monsters)

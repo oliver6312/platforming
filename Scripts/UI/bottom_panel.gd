@@ -23,7 +23,7 @@ func _on_leave_button_pressed() -> void:
 func _on_log_button_pressed() -> void:
 	Events.request_log.emit()
 
-func handle_game_over(win: bool):
+func handle_game_over(_win: bool, _escape: bool):
 	move_button_1.disabled = true
 	move_button_2.disabled = true
 	move_button_3.disabled = true

@@ -248,7 +248,7 @@ func check_available_target(pressed_move: Move):
 		if !belongs_to_player or !target[monster_position]:
 				disable_monster_button()
 
-func handle_game_over(win: bool):
+func handle_game_over(_win: bool, _escape: bool):
 	selection_symbol.hide()
 	disable_monster_button()
 	pass

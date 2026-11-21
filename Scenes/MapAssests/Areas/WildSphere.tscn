@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bafhd5r4e0ygf"]
+
+[ext_resource type="Script" uid="uid://d1cucq5sxpmf3" path="res://Scripts/Areas/wild_sphere.gd" id="1_dplxu"]
+[ext_resource type="Texture2D" uid="uid://xscw48xsdgks" path="res://Sprites/Orb/MonsterBall.png" id="2_o878d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xbhmd"]
+
+[node name="WildSphere" type="Area2D" unique_id=1485888133]
+script = ExtResource("1_dplxu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=791727025]
+texture = ExtResource("2_o878d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=443237730]
+shape = SubResource("CircleShape2D_xbhmd")

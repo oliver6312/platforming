@@ -30,6 +30,9 @@ var monster4: Monster
 var monster5: Monster
 var monster6: Monster
 
+var wild_escaping_monster: Monster
+var monster_escaped: bool = false
+
 func _ready():
 	SaveManager.load_data()
 	
@@ -71,6 +74,7 @@ func _process(_delta: float) -> void:
 		heal_player_monster()
 
 func _start_challenge(wild: bool):
+	monster_escaped = false
 	if player_monsters["player_monster_1"] == null:
 		set_player_monster()
 	var species_umimmak = preload("res://content/species/Umimmak.tres")
@@ -99,7 +103,7 @@ func handle_end_battle():
 	SaveManager.save_game()
 	
 	get_tree().change_scene_to_file.call_deferred("res://Scenes/MapAssests/Room/PrototypeLevel.tscn")
-	Events.request_end_battle.emit()
+
 
 func get_monster_save_data() -> Dictionary:
 	var data = {}
