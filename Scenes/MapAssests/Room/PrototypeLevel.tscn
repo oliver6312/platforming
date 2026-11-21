@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dk5lyl5kglbc4" path="res://Sprites/Terrain/Tileset/DualGrid1.0.1 (red).png" id="1_m2ert"]
 [ext_resource type="Texture2D" uid="uid://5to7adjstkds" path="res://Sprites/Terrain/Tileset/NormalGrid1.0.0.png" id="2_y1kk7"]
 [ext_resource type="PackedScene" uid="uid://dfy7x0d3g5rxs" path="res://Scenes/Character/PlayerCharacter.tscn" id="3_n8q6j"]
+[ext_resource type="PackedScene" uid="uid://cwyd14blcsdnl" path="res://Scenes/MapAssests/Areas/EncounterArea.tscn" id="3_w5gt3"]
 [ext_resource type="PackedScene" uid="uid://ryfl5s6fey42" path="res://Scenes/MapAssests/Mound/DirtClump1.tscn" id="4_afk6f"]
 [ext_resource type="PackedScene" uid="uid://cy1s6t4u6xw2l" path="res://Scenes/MapAssests/Areas/exit_area.tscn" id="5_w5gt3"]
 [ext_resource type="Script" uid="uid://drwy78x53kv41" path="res://Scripts/Map/spawn_area.gd" id="6_1wonm"]
@@ -586,3 +587,6 @@ battler = true
 
 [node name="PickupMonster" parent="." unique_id=1057028307 instance=ExtResource("9_n8q6j")]
 position = Vector2(-386, 41)
+
+[node name="EncounterArea" parent="." unique_id=1029469246 instance=ExtResource("3_w5gt3")]
+position = Vector2(160, -62)

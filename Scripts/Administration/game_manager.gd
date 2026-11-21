@@ -32,37 +32,10 @@ var monster6: Monster
 
 func _ready():
 	SaveManager.load_data()
-#	print(player_monsters)
-	
-#	print("typeof(player_monsters[player_monster_1])")
-#	print(typeof(player_monsters["player_monster_1"]))
-#	print(player_monsters["player_monster_1"] is Monster)
-#	print("player_monsters[player_monster_1]")
-#	print(player_monsters["player_monster_1"])
-	
-	if player_monsters["player_monster_1"] == null:
-		set_player_monster()
 	
 	Events.request_challenge_npc.connect(_start_challenge)
 	Events.request_end_battle.connect(handle_end_battle)
-
-	var species_umimmak = preload("res://content/species/Umimmak.tres")
-	var species_uppik = preload("res://content/species/Uppik.tres")
-	var species_natseq = preload("res://content/Species/Natseq.tres")
-
 	print_machine()
-
-	monster1 = player_monsters["player_monster_1"]
-	monster2 = player_monsters["player_monster_2"]
-	monster3 = player_monsters["player_monster_3"]
-
-#	monster1 = MonsterController.create_monster(species_ritari, "Our Lord and Savior")
-#	monster2 = MonsterController.create_monster(species_stjerne, "Sinless Steve")
-#	monster3 = MonsterController.create_monster(species_intaxilote, "Evil Steven")
-
-	monster4 = MonsterController.create_monster(species_umimmak, "non-evil Steven")
-	monster5 = MonsterController.create_monster(species_natseq, "Fat bastard")
-	monster6 = MonsterController.create_monster(species_uppik, "Sinful Steve")
 
 func set_player_monster():
 	print("set player monsters")
@@ -75,8 +48,6 @@ func set_player_monster():
 	monster1 = player_monsters["player_monster_1"]
 	monster2 = player_monsters["player_monster_2"]
 	monster3 = player_monsters["player_monster_3"]
-	
-	
 	print(player_monsters)
 
 func heal_player_monster():
@@ -100,8 +71,25 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("heal"):
 		heal_player_monster()
 
-func _start_challenge():
+func _start_challenge(wild: bool):
+	if player_monsters["player_monster_1"] == null:
+		set_player_monster()
+	var species_umimmak = preload("res://content/species/Umimmak.tres")
+	var species_uppik = preload("res://content/species/Uppik.tres")
+	var species_natseq = preload("res://content/Species/Natseq.tres")
 	print("challenge started")
+	monster1 = player_monsters["player_monster_1"]
+	monster2 = player_monsters["player_monster_2"]
+	monster3 = player_monsters["player_monster_3"]
+	if wild:
+		monster4 = MonsterController.create_monster(species_umimmak, "WILD Steven")
+		monster5 = MonsterController.create_monster(species_natseq, "WILD bastard")
+		monster6 = MonsterController.create_monster(species_uppik, "WILD Steve")
+	else:
+		monster4 = MonsterController.create_monster(species_umimmak, "non-evil Steven")
+		monster5 = MonsterController.create_monster(species_natseq, "Fat bastard")
+		monster6 = MonsterController.create_monster(species_uppik, "Sinful Steve")
+	
 	get_tree().change_scene_to_file.call_deferred("res://Scenes/UI/BattleScene.tscn")
 	return
 

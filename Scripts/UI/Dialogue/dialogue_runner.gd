@@ -31,7 +31,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack"):
 		next_script()
 	if event.is_action_pressed("challenge"):
-		Events.request_challenge_npc.emit()
+		Events.request_challenge_npc.emit(false)
 
 func next_script():
 	current_dialogue_id += 1

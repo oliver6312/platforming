@@ -403,5 +403,5 @@ func _on_animation_finished() -> void:
 		weapon_hitbox_side.monitoring = false
 		weapon_hitbox_down.monitoring = false
 
-func send_game_manager_position():
+func send_game_manager_position(_wild: bool):
 	GameManager.player_location["player_position"] = self.position
