@@ -14,5 +14,5 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		print("escaping_monster")
-		print(escaping_monster)
+		GameManager.stay_at_home_monsters.append(escaping_monster)
+		queue_free()

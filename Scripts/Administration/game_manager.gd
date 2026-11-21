@@ -26,6 +26,8 @@ var player_monsters: Dictionary = {
 	"player_monster_3": null
 }
 
+var stay_at_home_monsters: Array
+
 var monster4: Monster
 var monster5: Monster
 var monster6: Monster
