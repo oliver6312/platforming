@@ -3,6 +3,7 @@ extends Node
 #enum BATTLE_PICK_MODE {MOVE, TARGET}
 #var current_mode: BATTLE_PICK_MODE
 var target_selection_mode: bool = false
+var wild_encounter_combat: bool = false
 
 var battle_state: BattleState
 var rng: RandomNumberGenerator
@@ -101,7 +102,14 @@ func handle_move_button_pressed(index: int):
 	#note that game_state.player.current_monster was switched to battle_state.active_monster
 
 func check_game_end():
-	var opponent_monsters_remaining: bool = battle_state.all_opponent_monsters.any(
+	if wild_encounter_combat:
+		var n: int = 0
+		for i in battle_state.all_battle_monsters:
+			if battle_state.all_opponent_monsters.has(i):
+				n += 1
+		if n == 1:
+			print("its trying to escape!")
+	var opponent_monsters_remaining = battle_state.all_opponent_monsters.any(
 		func(monster): return battle_state.all_battle_monsters.has(monster)
 	)
 	var player_monsters_remaining: bool = battle_state.all_player_monsters.any(
@@ -114,7 +122,7 @@ func check_game_end():
 		return true
 	
 	if !player_monsters_remaining:
-		print("win game")
+		print("lose game")
 		Events.game_over.emit(false)
 		return true
 	print(battle_state.all_opponent_monsters)

@@ -34,7 +34,6 @@ func _ready():
 	SaveManager.load_data()
 	
 	Events.request_challenge_npc.connect(_start_challenge)
-	Events.request_end_battle.connect(handle_end_battle)
 	print_machine()
 
 func set_player_monster():
@@ -85,10 +84,12 @@ func _start_challenge(wild: bool):
 		monster4 = MonsterController.create_monster(species_umimmak, "WILD Steven")
 		monster5 = MonsterController.create_monster(species_natseq, "WILD bastard")
 		monster6 = MonsterController.create_monster(species_uppik, "WILD Steve")
+		GameRunner.wild_encounter_combat = true
 	else:
 		monster4 = MonsterController.create_monster(species_umimmak, "non-evil Steven")
 		monster5 = MonsterController.create_monster(species_natseq, "Fat bastard")
 		monster6 = MonsterController.create_monster(species_uppik, "Sinful Steve")
+		GameRunner.wild_encounter_combat = false
 	
 	get_tree().change_scene_to_file.call_deferred("res://Scenes/UI/BattleScene.tscn")
 	return
@@ -96,7 +97,9 @@ func _start_challenge(wild: bool):
 func handle_end_battle():
 	battle_return = true
 	SaveManager.save_game()
+	
 	get_tree().change_scene_to_file.call_deferred("res://Scenes/MapAssests/Room/PrototypeLevel.tscn")
+	Events.request_end_battle.emit()
 
 func get_monster_save_data() -> Dictionary:
 	var data = {}
