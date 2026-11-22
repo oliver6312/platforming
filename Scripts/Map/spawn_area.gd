@@ -1,8 +1,10 @@
 extends Area2D
 
 @onready var player_character: CharacterBody2D = $"../PlayerCharacter"
+@export var biome: String
 
 func _ready() -> void:
+	GameManager.biome = biome
 	var entrance = GameManager.player_location["entrance"]
 	print("get entrance")
 	var start_position: Vector2

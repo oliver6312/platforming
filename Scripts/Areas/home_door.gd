@@ -44,12 +44,13 @@ func instantiate_adventure_monster_buttons():
 		v_box_container_right.remove_child(node)
 		node.queue_free()
 	for mon in GameManager.player_monsters:
-		var button = Button.new()
-		v_box_container_right.add_child(button)
-		button.text = str(GameManager.player_monsters[mon].name)
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.icon = GameManager.player_monsters[mon].image
-		button.pressed.connect(func(): Events.request_swap_adventure_monster.emit(GameManager.player_monsters[mon]))
+		if GameManager.player_monsters[mon] != null:
+			var button = Button.new()
+			v_box_container_right.add_child(button)
+			button.text = str(GameManager.player_monsters[mon].name)
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.icon = GameManager.player_monsters[mon].image
+			button.pressed.connect(func(): Events.request_swap_adventure_monster.emit(GameManager.player_monsters[mon]))
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):

@@ -19,6 +19,6 @@ position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_te1eh")
 
 [node name="WildSphere" parent="." unique_id=1485888133 instance=ExtResource("3_3cggf")]
-position = Vector2(0, -20)
+position = Vector2(0, -42)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

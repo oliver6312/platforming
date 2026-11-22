@@ -8,6 +8,7 @@ var player_location: Dictionary = {
 }
 
 var battle_return: bool
+var biome: String
 
 ###player unlocks
 var unlocked_abilities: Dictionary = {
@@ -92,9 +93,11 @@ func _start_challenge(wild: bool):
 	monster2 = player_monsters["player_monster_2"]
 	monster3 = player_monsters["player_monster_3"]
 	if wild:
-		monster4 = MonsterController.create_monster(species_umimmak, "WILD Steven")
-		monster5 = MonsterController.create_monster(species_natseq, "WILD bastard")
-		monster6 = MonsterController.create_monster(species_uppik, "WILD Steve")
+		print("MonsterController.random_encounter_table().name")
+		print(MonsterController.random_encounter_table().name)
+		monster4 = MonsterController.create_monster(MonsterController.random_encounter_table())
+		monster5 = MonsterController.create_monster(MonsterController.random_encounter_table())
+		monster6 = MonsterController.create_monster(MonsterController.random_encounter_table())
 		GameRunner.wild_encounter_combat = true
 	else:
 		monster4 = MonsterController.create_monster(species_umimmak, "non-evil Steven")

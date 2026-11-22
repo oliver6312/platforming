@@ -1,7 +1,6 @@
 extends Area2D
 
 @export var difficulty: int
-@export var biome: String
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
@@ -12,7 +11,6 @@ extends Area2D
 func _ready() -> void:
 	#50% chance to not work
 	collision_shape_2d.disabled = true
-
 	await get_tree().create_timer(2.2).timeout
 	collision_shape_2d.disabled = false
 

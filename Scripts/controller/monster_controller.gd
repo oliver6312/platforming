@@ -105,6 +105,7 @@ func create_monster(species: SpeciesResource, nickname: String = "") -> Monster:
 	monster.nickname = nickname
 
 	var moves: Array[Move] = []
+	
 	for move_resource in species.starter_moves:
 		if move_resource == null:
 			continue
@@ -117,3 +118,47 @@ func create_monster(species: SpeciesResource, nickname: String = "") -> Monster:
 #	monster.fallback_move.resource = preload("res://content/moves/smack.tres")
 #	monster.fallback_move.usages = 999
 	return monster
+
+func random_encounter_table() -> SpeciesResource:
+	var rng1 = RandomNumberGenerator.new()
+	var rolled_number: float = rng1.randf_range(0, 1)
+	print("rolled_number")
+	print(rolled_number)
+	match GameManager.biome:
+		"":
+			return null_table(rolled_number)
+	return
+
+func null_table(rolled_number: float) -> SpeciesResource:
+	if rolled_number < 0.1:
+		var species = preload("res://content/Species/Intaxilote.tres")
+		return species
+	if rolled_number < 0.2:
+		var species = preload("res://content/Species/Muldvarp.tres")
+		return species
+	if rolled_number < 0.3:
+		var species = preload("res://content/Species/Natseq.tres")
+		return species
+	if rolled_number < 0.4:
+		var species = preload("res://content/Species/Pualavoq.tres")
+		return species
+	if rolled_number < 0.5:
+		var species = preload("res://content/Species/Regens Florae.tres")
+		return species
+	if rolled_number < 0.6:
+		var species = preload("res://content/Species/Ritari.tres")
+		return species
+	if rolled_number < 0.7:
+		var species = preload("res://content/Species/Ruspin.tres")
+		return species
+	if rolled_number < 0.8:
+		var species = preload("res://content/Species/Stjerne.tres")
+		return species
+	if rolled_number < 0.9:
+		var species = preload("res://content/Species/Umimmak.tres")
+		return species
+	if rolled_number < 1.0:
+		var species = preload("res://content/Species/Uppik.tres")
+		return species
+	var species1: SpeciesResource = preload("res://content/Species/Uppik.tres")
+	return species1
