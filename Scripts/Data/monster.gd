@@ -63,11 +63,9 @@ func to_save_data() -> Dictionary:
 	var move_paths: Array[String] = []
 	
 	for move in moves:
-
 		if move != null and move.resource != null:
 
 			move_paths.append(move.resource.resource_path)
-
 
 	return{
 		"monster_name": nickname,
@@ -92,12 +90,10 @@ static func from_save_data(data: Dictionary) -> Monster:
 	
 	var move_paths = data.get("move", [])
 
-	print(move_paths)
-	
 	for path in move_paths:
 		var move_resource = load(path) as MoveResource
-		if move_resource != null:
 
+		if move_resource != null:
 			var move := Move.new()
 			move.resource = move_resource
 			monster.moves.append(move)

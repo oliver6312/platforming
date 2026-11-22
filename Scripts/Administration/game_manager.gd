@@ -46,8 +46,8 @@ func set_player_monster():
 	var species_shadecry = preload("res://content/species/Shadecry.tres")
 	var species_clouddog = preload("res://content/species/Clouddog.tres")
 	print(player_monsters)
-	player_monsters["player_monster_1"] = MonsterController.create_monster(species_shadecry)
-	player_monsters["player_monster_2"] = MonsterController.create_monster(species_clouddog)
+	player_monsters["player_monster_1"] = MonsterController.create_monster(species_shadecry, "big dog")
+	player_monsters["player_monster_2"] = MonsterController.create_monster(species_clouddog, "small rat")
 	player_monsters["player_monster_3"] = MonsterController.create_monster(species_clouddog)
 	monster1 = player_monsters["player_monster_1"]
 	monster2 = player_monsters["player_monster_2"]
@@ -106,8 +106,7 @@ func handle_end_battle():
 	
 	get_tree().change_scene_to_file.call_deferred("res://Scenes/MapAssests/Room/PrototypeLevel.tscn")
 
-
-func get_monster_save_data() -> Dictionary:
+func get_adventure_monster_save_data() -> Dictionary:
 	var data = {}
 	
 	for key in player_monsters:
@@ -118,6 +117,16 @@ func get_monster_save_data() -> Dictionary:
 			data[key] = null
 	return data
 
+func get_home_monster_save_data() -> Array:
+	var data: Array = []
+	
+	for monster in stay_at_home_monsters:
+		if monster != null:
+			data.append(monster.to_save_data())
+		else:
+			data.append(null)
+	return data
+
 func load_monster_save_data(data: Dictionary):
 	print("loaded monster from save data")
 	for key in data:
@@ -126,3 +135,13 @@ func load_monster_save_data(data: Dictionary):
 
 		else:
 			player_monsters[key] = null
+
+func load_home_monster_save_data(data: Array):
+	stay_at_home_monsters.clear()
+	
+	for monster_data in data:
+		if monster_data is Dictionary:
+			var monster = Monster.from_save_data(monster_data)
+			stay_at_home_monsters.append(monster)
+		else:
+			stay_at_home_monsters.append(null)

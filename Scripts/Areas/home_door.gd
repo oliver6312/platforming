@@ -4,6 +4,7 @@ var player_in_door_zone = false
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 
 @onready var options_parent: Control = $CanvasLayer/Panel/HBoxContainer/VBoxContainer/Control
+@onready var v_box_container: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/VBoxContainer
 
 
 func _ready() -> void:
@@ -24,7 +25,7 @@ func open_monster_home_menu():
 	print(GameManager.stay_at_home_monsters)
 	for mon in GameManager.stay_at_home_monsters:
 		var button = Button.new()
-		options_parent.add_child(button)
+		v_box_container.add_child(button)
 		button.text = str(GameManager.stay_at_home_monsters[i].nickname)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		i += 1

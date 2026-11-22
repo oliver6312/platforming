@@ -7,7 +7,8 @@ func save_game():
 	var save_data = {
 		"unlocked_abilities": GameManager.unlocked_abilities,
 		"player_location": GameManager.player_location,
-		"player_monsters": GameManager.get_monster_save_data()
+		"player_monsters": GameManager.get_adventure_monster_save_data(),
+		"home_monsters": GameManager.get_home_monster_save_data()
 	}
 	var file = FileAccess.open(
 		SAVE_PATH,
@@ -41,4 +42,7 @@ func load_data():
 	)
 	GameManager.load_monster_save_data(
 		save_data.get("player_monsters", {})
+	)
+	GameManager.load_home_monster_save_data(
+		save_data.get("home_monsters", [])
 	)
