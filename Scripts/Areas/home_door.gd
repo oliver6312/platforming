@@ -33,6 +33,7 @@ func instantiate_home_monster_buttons():
 		button.text = str(GameManager.stay_at_home_monsters[n].name)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.icon = mon.image
+		button.pressed.connect(func(): Events.request_swap_home_monster.emit(GameManager.stay_at_home_monsters[n]))
 		n += 1
 
 func instantiate_adventure_monster_buttons():
@@ -42,6 +43,7 @@ func instantiate_adventure_monster_buttons():
 		button.text = str(GameManager.player_monsters[mon].name)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.icon = GameManager.player_monsters[mon].image
+		button.pressed.connect(func(): Events.request_swap_adventure_monster.emit(GameManager.player_monsters[mon]))
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):

@@ -35,10 +35,15 @@ var monster6: Monster
 var wild_escaping_monster: Monster
 var monster_escaped: bool = false
 
+var swap_eligible_adventure_monster: Monster = null
+var swap_eligible_home_monster: Monster = null
+
 func _ready():
 	SaveManager.load_data()
 	
 	Events.request_challenge_npc.connect(_start_challenge)
+	Events.request_swap_adventure_monster.connect(assing_swap_eligible_adventure_monster)
+	Events.request_swap_home_monster.connect(assing_swap_eligible_home_monster)
 	print_machine()
 
 func set_player_monster():
@@ -145,3 +150,27 @@ func load_home_monster_save_data(data: Array):
 			stay_at_home_monsters.append(monster)
 		else:
 			stay_at_home_monsters.append(null)
+
+func assing_swap_eligible_adventure_monster(swap_picked_monster: Monster):
+	swap_eligible_adventure_monster = swap_picked_monster
+	maybe_swap_monsters()
+
+func assing_swap_eligible_home_monster(swap_picked_monster: Monster):
+	swap_eligible_home_monster = swap_picked_monster
+	maybe_swap_monsters()
+
+func maybe_swap_monsters():
+	if swap_eligible_adventure_monster != null and swap_eligible_home_monster != null:
+		stay_at_home_monsters.erase(swap_eligible_home_monster)
+		stay_at_home_monsters.append(swap_eligible_adventure_monster)
+		print(player_monsters["player_monster_3"])
+		if player_monsters["player_monster_1"] == swap_eligible_adventure_monster:
+			player_monsters["player_monster_1"] = swap_eligible_home_monster
+		if player_monsters["player_monster_2"] == swap_eligible_adventure_monster:
+			player_monsters["player_monster_2"] = swap_eligible_home_monster
+		if player_monsters["player_monster_3"] == swap_eligible_adventure_monster:
+			player_monsters["player_monster_3"] = swap_eligible_home_monster
+		print(swap_eligible_adventure_monster)
+		print(player_monsters["player_monster_3"])
+		swap_eligible_adventure_monster = null
+		swap_eligible_home_monster = null
