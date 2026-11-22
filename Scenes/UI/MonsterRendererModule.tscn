@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bevbfyxpwoyqb" path="res://Sprites/Monster/MissingMonsterSquare.png" id="2_roei1"]
 [ext_resource type="Texture2D" uid="uid://c3k1jrxt80cc3" path="res://Sprites/Monster/TargetSquare.png" id="4_3oein"]
 [ext_resource type="Shader" uid="uid://n5n7oohgxb6w" path="res://Shaders/greyscale.gdshader" id="4_3phhv"]
-[ext_resource type="Texture2D" uid="uid://ckswih0h3wnf1" path="res://Sprites/Monster/Shadecry.png" id="4_d77mi"]
+[ext_resource type="Texture2D" uid="uid://b7juh7ad0dl8a" path="res://Sprites/Monster/1m.png" id="4_yc10i"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yc10i"]
 shader = ExtResource("4_3phhv")
@@ -55,14 +55,13 @@ texture = ExtResource("2_roei1")
 [node name="MonsterSprite" type="Sprite2D" parent="Frame" unique_id=979093336]
 position = Vector2(62, -45)
 scale = Vector2(2, 2)
-texture = ExtResource("4_d77mi")
+texture = ExtResource("4_yc10i")
 
 [node name="MonsterSpriteGrey" type="Sprite2D" parent="Frame" unique_id=1764912943]
 visible = false
 material = SubResource("ShaderMaterial_yc10i")
 position = Vector2(62, -45)
 scale = Vector2(2, 2)
-texture = ExtResource("4_d77mi")
 
 [node name="TargetSprite" type="Sprite2D" parent="Frame" unique_id=279721663]
 visible = false

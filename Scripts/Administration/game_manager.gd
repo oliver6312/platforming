@@ -49,15 +49,15 @@ func _ready():
 
 func set_player_monster():
 	print("set player monsters")
-	var species_shadecry = preload("res://content/species/Shadecry.tres")
-	var species_clouddog = preload("res://content/species/Clouddog.tres")
+	var species_ruspin = preload("res://content/Species/Ruspin.tres")
 	print(player_monsters)
-	player_monsters["player_monster_1"] = MonsterController.create_monster(species_shadecry, "big dog")
-	player_monsters["player_monster_2"] = MonsterController.create_monster(species_clouddog, "small rat")
-	player_monsters["player_monster_3"] = MonsterController.create_monster(species_clouddog)
+	player_monsters["player_monster_1"] = MonsterController.create_monster(species_ruspin, "big dog")
+	player_monsters["player_monster_2"] = MonsterController.create_monster(species_ruspin, "small rat")
+	player_monsters["player_monster_3"] = MonsterController.create_monster(species_ruspin)
 	monster1 = player_monsters["player_monster_1"]
 	monster2 = player_monsters["player_monster_2"]
 	monster3 = player_monsters["player_monster_3"]
+	SaveManager.save_game()
 	print(player_monsters)
 
 func heal_player_monster():
