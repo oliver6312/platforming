@@ -586,7 +586,7 @@ greetings = "\"Hello son\""
 battler = true
 
 [node name="PickupMonster" parent="." unique_id=1057028307 instance=ExtResource("9_n8q6j")]
-position = Vector2(-386, 41)
+position = Vector2(490, -375)
 
 [node name="EncounterArea" parent="." unique_id=1029469246 instance=ExtResource("3_w5gt3")]
 position = Vector2(160, -62)

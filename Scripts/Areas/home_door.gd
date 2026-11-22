@@ -8,6 +8,8 @@ var player_in_door_zone = false
 
 
 func _ready() -> void:
+	Events.update_home_menu.connect(instantiate_home_monster_buttons)
+	Events.update_home_menu.connect(instantiate_adventure_monster_buttons)
 	canvas_layer.hide()
 	instantiate_home_monster_buttons()
 	instantiate_adventure_monster_buttons()
@@ -21,11 +23,12 @@ func _process(_delta: float) -> void:
 
 func open_monster_home_menu():
 	canvas_layer.show()
-	print("stay_at_home_monsters")
-	print(GameManager.stay_at_home_monsters.size())
-	print(GameManager.stay_at_home_monsters)
+	
 
 func instantiate_home_monster_buttons():
+	for node in v_box_container.get_children():
+		v_box_container.remove_child(node)
+		node.queue_free()
 	var n: int = 0
 	for mon in GameManager.stay_at_home_monsters:
 		var button = Button.new()
@@ -37,6 +40,9 @@ func instantiate_home_monster_buttons():
 		n += 1
 
 func instantiate_adventure_monster_buttons():
+	for node in v_box_container_right.get_children():
+		v_box_container_right.remove_child(node)
+		node.queue_free()
 	for mon in GameManager.player_monsters:
 		var button = Button.new()
 		v_box_container_right.add_child(button)

@@ -34,6 +34,7 @@ signal on_terrain_updated
 # Events from game manager
 signal request_save_game
 signal request_open_option_menu
+signal update_home_menu
 
 # Events sent from home
 signal request_swap_home_monster

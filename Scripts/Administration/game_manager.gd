@@ -163,14 +163,14 @@ func maybe_swap_monsters():
 	if swap_eligible_adventure_monster != null and swap_eligible_home_monster != null:
 		stay_at_home_monsters.erase(swap_eligible_home_monster)
 		stay_at_home_monsters.append(swap_eligible_adventure_monster)
-		print(player_monsters["player_monster_3"])
+
 		if player_monsters["player_monster_1"] == swap_eligible_adventure_monster:
 			player_monsters["player_monster_1"] = swap_eligible_home_monster
 		if player_monsters["player_monster_2"] == swap_eligible_adventure_monster:
 			player_monsters["player_monster_2"] = swap_eligible_home_monster
 		if player_monsters["player_monster_3"] == swap_eligible_adventure_monster:
 			player_monsters["player_monster_3"] = swap_eligible_home_monster
-		print(swap_eligible_adventure_monster)
-		print(player_monsters["player_monster_3"])
+
+		Events.update_home_menu.emit()
 		swap_eligible_adventure_monster = null
 		swap_eligible_home_monster = null
