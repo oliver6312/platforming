@@ -25,7 +25,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 352.0
 offset_top = 23.0
-offset_right = -302.22217
+offset_right = -303.0
 offset_bottom = -345.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -38,11 +38,25 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/HBoxContainer" unique_id=186839738]
+[node name="LeftPanel" type="Panel" parent="CanvasLayer/Panel/HBoxContainer" unique_id=1423831668]
+custom_minimum_size = Vector2(631, 712)
 layout_mode = 2
 
-[node name="Control" type="Control" parent="CanvasLayer/Panel/HBoxContainer/VBoxContainer" unique_id=159927124]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/HBoxContainer/LeftPanel" unique_id=186839738]
+layout_mode = 0
+offset_left = -4.0
+offset_right = -4.0
+offset_bottom = 712.0
+
+[node name="RightPanel" type="Panel" parent="CanvasLayer/Panel/HBoxContainer" unique_id=261561487]
+custom_minimum_size = Vector2(631, 0)
 layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/HBoxContainer/RightPanel" unique_id=1270003531]
+layout_mode = 0
+offset_left = -4.0
+offset_right = -4.0
+offset_bottom = 712.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

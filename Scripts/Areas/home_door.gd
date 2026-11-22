@@ -3,12 +3,14 @@ extends Area2D
 var player_in_door_zone = false 
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 
-@onready var options_parent: Control = $CanvasLayer/Panel/HBoxContainer/VBoxContainer/Control
-@onready var v_box_container: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/VBoxContainer
+@onready var v_box_container: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/LeftPanel/VBoxContainer
+@onready var v_box_container_right: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/RightPanel/VBoxContainer
 
 
 func _ready() -> void:
 	canvas_layer.hide()
+	instantiate_home_monster_buttons()
+	instantiate_adventure_monster_buttons()
 
 # Called when the node enters the scene tree for the first time.
 func _process(_delta: float) -> void:
@@ -19,17 +21,27 @@ func _process(_delta: float) -> void:
 
 func open_monster_home_menu():
 	canvas_layer.show()
-	var i: int = 0
 	print("stay_at_home_monsters")
 	print(GameManager.stay_at_home_monsters.size())
 	print(GameManager.stay_at_home_monsters)
+
+func instantiate_home_monster_buttons():
+	var n: int = 0
 	for mon in GameManager.stay_at_home_monsters:
 		var button = Button.new()
 		v_box_container.add_child(button)
-		button.text = str(GameManager.stay_at_home_monsters[i].nickname)
+		button.text = str(GameManager.stay_at_home_monsters[n].name)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		i += 1
+		button.icon = mon.image
+		n += 1
 
+func instantiate_adventure_monster_buttons():
+	for mon in GameManager.player_monsters:
+		var button = Button.new()
+		v_box_container_right.add_child(button)
+		button.text = str(GameManager.player_monsters[mon].name)
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.icon = GameManager.player_monsters[mon].image
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
