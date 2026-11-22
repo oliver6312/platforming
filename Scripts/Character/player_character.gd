@@ -346,6 +346,7 @@ func attack_air_down() -> void:
 
 func _on_weapon_up_hitbox_body_entered(body: Node2D) -> void:
 	# TODO fix this repeated nonsense
+	
 	if locked_action != "attack":
 		return
 
@@ -371,7 +372,6 @@ func _on_weapon_down_hitbox_body_entered(body: Node2D) -> void:
 		if GameManager.unlocked_abilities["double_jump"]:
 			can_double_jump = true
 
-
 		var recoil_direction := -facing
 
 		velocity.x = recoil_direction * weapon_recoil_force * 0.5
@@ -391,6 +391,7 @@ func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
 
 		var recoil_direction := -facing
 		velocity.x = recoil_direction * weapon_recoil_force
+
 
 func _on_animation_finished() -> void:
 	if locked_action == "attack":
