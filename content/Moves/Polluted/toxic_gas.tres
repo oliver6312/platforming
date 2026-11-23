@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://drb8olmgttt6h"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_w8v5k"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_5qs82"]
+[ext_resource type="Script" uid="uid://bflqwr3faiduo" path="res://Scripts/Resource/TargetedEffects/add_terrain.gd" id="3_u0qff"]
+[ext_resource type="Resource" uid="uid://btlefb2lq0lnu" path="res://content/Terrains/miasmic.tres" id="4_38ejq"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="5_0yabg"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="6_5qs82"]
+[ext_resource type="Resource" uid="uid://b0kjm3gixrwnn" path="res://content/Conditions/poisoned.tres" id="6_u0qff"]
+
+[sub_resource type="Resource" id="Resource_o46sb"]
+script = ExtResource("3_u0qff")
+terrain_resource = ExtResource("4_38ejq")
+metadata/_custom_type_script = "uid://bflqwr3faiduo"
+
+[sub_resource type="Resource" id="Resource_ecy4b"]
+script = ExtResource("5_0yabg")
+base_damage = 5
+ignore_stats = true
+area_of_effect = true
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_u0qff"]
+script = ExtResource("6_5qs82")
+condition_resource = ExtResource("6_u0qff")
+area_of_effect = true
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_w8v5k")
+name = "Toxic Gas"
+element = 5
+area_of_effect = true
+use_effects = Array[ExtResource("2_5qs82")]([SubResource("Resource_o46sb"), SubResource("Resource_ecy4b"), SubResource("Resource_u0qff")])
+rank = [false, false, true]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

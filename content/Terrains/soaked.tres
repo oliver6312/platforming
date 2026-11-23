@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TerrainResource" format=3 uid="uid://d32b5mj1mfex6"]
+
+[ext_resource type="Script" uid="uid://brkt2a4wwje8x" path="res://Scripts/Resource/terrain_resource.gd" id="1_fhgnq"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_onfve"]
+
+[resource]
+script = ExtResource("1_fhgnq")
+name = "Soaked"
+element = 8
+metadata/_custom_type_script = "uid://brkt2a4wwje8x"

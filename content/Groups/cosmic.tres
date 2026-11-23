@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MoveGroupResource" format=3 uid="uid://cp3ci1vdhqk0t"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_56fch"]
+[ext_resource type="Resource" uid="uid://du6414rxjact4" path="res://content/Moves/vacuum_orb.tres" id="2_obpl4"]
+[ext_resource type="Script" uid="uid://b8c35uo47dwfb" path="res://Scripts/Resource/move_group_resource.gd" id="2_ysuve"]
+
+[resource]
+script = ExtResource("2_ysuve")
+move_pool = Array[ExtResource("1_56fch")]([ExtResource("2_obpl4")])
+metadata/_custom_type_script = "uid://b8c35uo47dwfb"

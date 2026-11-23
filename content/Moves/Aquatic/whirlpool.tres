@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://eqm84w0xot2d"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_1bief"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_lcstt"]
+[ext_resource type="Script" uid="uid://bflqwr3faiduo" path="res://Scripts/Resource/TargetedEffects/add_terrain.gd" id="3_1f23m"]
+[ext_resource type="Resource" uid="uid://d32b5mj1mfex6" path="res://content/Terrains/soaked.tres" id="4_iq63i"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="5_tld30"]
+
+[sub_resource type="Resource" id="Resource_4a3fx"]
+script = ExtResource("3_1f23m")
+terrain_resource = ExtResource("4_iq63i")
+metadata/_custom_type_script = "uid://bflqwr3faiduo"
+
+[sub_resource type="Resource" id="Resource_wssyb"]
+script = ExtResource("5_tld30")
+shuffle = true
+area_of_effect = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[sub_resource type="Resource" id="Resource_141t3"]
+script = ExtResource("5_tld30")
+shuffle = true
+target_self = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[resource]
+script = ExtResource("1_1bief")
+name = "Whirlpool"
+element = 8
+area_of_effect = true
+use_effects = Array[ExtResource("2_lcstt")]([SubResource("Resource_4a3fx"), SubResource("Resource_wssyb"), SubResource("Resource_141t3")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

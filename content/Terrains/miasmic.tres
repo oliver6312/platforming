@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TerrainResource" format=3 uid="uid://btlefb2lq0lnu"]
+
+[ext_resource type="Script" uid="uid://brkt2a4wwje8x" path="res://Scripts/Resource/terrain_resource.gd" id="1_gvm5v"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_3r3bu"]
+[ext_resource type="Resource" uid="uid://btjf0cq7xgcoq" path="res://content/Conditions/polluted.tres" id="3_alemu"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="4_ddmm6"]
+
+[sub_resource type="Resource" id="Resource_2ymh4"]
+script = ExtResource("4_ddmm6")
+condition_resource = ExtResource("3_alemu")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_gvm5v")
+name = "Miasmic"
+use_effects = Array[ExtResource("2_3r3bu")]([SubResource("Resource_2ymh4")])
+element = 5
+metadata/_custom_type_script = "uid://brkt2a4wwje8x"

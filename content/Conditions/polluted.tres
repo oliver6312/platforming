@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ConditionResource" format=3 uid="uid://btjf0cq7xgcoq"]
+
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="1_ta8bf"]
+[ext_resource type="Script" uid="uid://x2s2xwhft1pa" path="res://Scripts/Resource/condition_resource.gd" id="2_siykx"]
+[ext_resource type="Script" uid="uid://dgc26v65rmebn" path="res://Scripts/Resource/stat_modifier.gd" id="3_phc57"]
+
+[sub_resource type="Resource" id="Resource_ta8bf"]
+script = ExtResource("3_phc57")
+stat = 4
+modifier = 0.7
+metadata/_custom_type_script = "uid://dgc26v65rmebn"
+
+[resource]
+script = ExtResource("2_siykx")
+name = "Polluted"
+element = 5
+stat_modifiers = Array[ExtResource("3_phc57")]([SubResource("Resource_ta8bf")])
+short_name = "PLL"
+metadata/_custom_type_script = "uid://x2s2xwhft1pa"

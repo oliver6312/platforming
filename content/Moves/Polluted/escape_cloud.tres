@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://cfqqoqgftci3f"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_virxw"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_70hn2"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="3_70hn2"]
+[ext_resource type="Resource" uid="uid://cerityx328csp" path="res://content/Conditions/stealth.tres" id="4_7cuvg"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="5_ekcjr"]
+
+[sub_resource type="Resource" id="Resource_lxxfv"]
+script = ExtResource("3_70hn2")
+push = true
+target_self = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[sub_resource type="Resource" id="Resource_nc4cg"]
+script = ExtResource("5_ekcjr")
+condition_resource = ExtResource("4_7cuvg")
+terrain_element_requirement = 5
+target_self = true
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_virxw")
+name = "Escape Cloud"
+element = 5
+target_self_only = true
+use_effects = Array[ExtResource("2_70hn2")]([SubResource("Resource_lxxfv"), SubResource("Resource_nc4cg")])
+rank = [true, false, false]
+target = [false, false, false]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

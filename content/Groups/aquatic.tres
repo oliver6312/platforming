@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MoveGroupResource" format=3 uid="uid://bp25jpb61nyt7"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_rv6nc"]
+[ext_resource type="Script" uid="uid://b8c35uo47dwfb" path="res://Scripts/Resource/move_group_resource.gd" id="2_2fki6"]
+[ext_resource type="Resource" uid="uid://eqm84w0xot2d" path="res://content/Moves/Aquatic/whirlpool.tres" id="2_ijm66"]
+[ext_resource type="Resource" uid="uid://bqi6h3mh41jpm" path="res://content/Moves/Aquatic/wave.tres" id="3_b8emo"]
+[ext_resource type="Resource" uid="uid://baghojk0d5ia1" path="res://content/Moves/Aquatic/dive.tres" id="4_db2m8"]
+
+[resource]
+script = ExtResource("2_2fki6")
+move_pool = Array[ExtResource("1_rv6nc")]([ExtResource("2_ijm66"), ExtResource("3_b8emo"), ExtResource("4_db2m8")])
+metadata/_custom_type_script = "uid://b8c35uo47dwfb"
