@@ -7,6 +7,7 @@ func save_game():
 	var save_data = {
 		"unlocked_abilities": GameManager.unlocked_abilities,
 		"player_location": GameManager.player_location,
+		"player_level": GameManager.player_level,
 		"player_monsters": GameManager.get_adventure_monster_save_data(),
 		"home_monsters": GameManager.get_home_monster_save_data()
 	}
@@ -39,6 +40,10 @@ func load_data():
 	GameManager.player_location = save_data.get(
 		"player_location",
 		GameManager.player_location
+	)
+	GameManager.player_level = save_data.get(
+		"player_level",
+		GameManager.player_level
 	)
 	GameManager.load_monster_save_data(
 		save_data.get("player_monsters", {})

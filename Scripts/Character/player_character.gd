@@ -357,7 +357,6 @@ func _on_weapon_up_hitbox_body_entered(body: Node2D) -> void:
 		attack_has_recoiled = true
 		if GameManager.unlocked_abilities["double_jump"]:
 			can_double_jump = true
-
 		velocity.y = weapon_recoil_force
 
 func _on_weapon_down_hitbox_body_entered(body: Node2D) -> void:

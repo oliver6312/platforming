@@ -2,9 +2,14 @@ extends Area2D
 
 @onready var player_character: CharacterBody2D = $"../PlayerCharacter"
 @export var biome: String
+@export var wild_level_max: int
+@export var wild_level_min: int
+
 
 func _ready() -> void:
 	GameManager.biome = biome
+	GameManager.wild_level_max = wild_level_max
+	GameManager.wild_level_min = wild_level_min
 	var entrance = GameManager.player_location["entrance"]
 	print("get entrance")
 	var start_position: Vector2

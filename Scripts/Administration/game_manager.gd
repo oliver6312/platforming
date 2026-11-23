@@ -17,6 +17,14 @@ var unlocked_abilities: Dictionary = {
 	"double_jump": false
 }
 
+var player_level: int = 10
+var enemy_level: int
+
+###monsters
+
+var wild_level_max: int
+var wild_level_min: int
+
 var monster1: Monster 
 var monster2: Monster
 var monster3: Monster
@@ -51,9 +59,9 @@ func set_player_monster():
 	print("set player monsters")
 	var species_ruspin = preload("res://content/Species/Ruspin.tres")
 	print(player_monsters)
-	player_monsters["player_monster_1"] = MonsterController.create_monster(species_ruspin, "big dog")
-	player_monsters["player_monster_2"] = MonsterController.create_monster(species_ruspin, "small rat")
-	player_monsters["player_monster_3"] = MonsterController.create_monster(species_ruspin)
+	player_monsters["player_monster_1"] = MonsterController.create_monster(species_ruspin, player_level, "big dog")
+	player_monsters["player_monster_2"] = MonsterController.create_monster(species_ruspin, player_level, "small rat")
+	player_monsters["player_monster_3"] = MonsterController.create_monster(species_ruspin, player_level)
 	monster1 = player_monsters["player_monster_1"]
 	monster2 = player_monsters["player_monster_2"]
 	monster3 = player_monsters["player_monster_3"]
@@ -95,18 +103,33 @@ func _start_challenge(wild: bool):
 	if wild:
 		print("MonsterController.random_encounter_table().name")
 		print(MonsterController.random_encounter_table().name)
-		monster4 = MonsterController.create_monster(MonsterController.random_encounter_table())
-		monster5 = MonsterController.create_monster(MonsterController.random_encounter_table())
-		monster6 = MonsterController.create_monster(MonsterController.random_encounter_table())
+		get_wild_level()
+		monster4 = MonsterController.create_monster(MonsterController.random_encounter_table(), enemy_level)
+		monster5 = MonsterController.create_monster(MonsterController.random_encounter_table(), enemy_level)
+		monster6 = MonsterController.create_monster(MonsterController.random_encounter_table(), enemy_level)
 		GameRunner.wild_encounter_combat = true
+		print(enemy_level)
 	else:
-		monster4 = MonsterController.create_monster(species_umimmak, "non-evil Steven")
-		monster5 = MonsterController.create_monster(species_natseq, "Fat bastard")
-		monster6 = MonsterController.create_monster(species_uppik, "Sinful Steve")
+		# TODO fix npcs so this can work properly
+		enemy_level = 50
+		monster4 = MonsterController.create_monster(species_umimmak, enemy_level, "non-evil Steven")
+		monster5 = MonsterController.create_monster(species_natseq, enemy_level, "Fat bastard")
+		monster6 = MonsterController.create_monster(species_uppik, enemy_level, "Sinful Steve")
 		GameRunner.wild_encounter_combat = false
-	
+
 	get_tree().change_scene_to_file.call_deferred("res://Scenes/UI/BattleScene.tscn")
 	return
+
+func get_wild_level():
+	var wild_level: int
+	wild_level = randi_range(wild_level_min, wild_level_max)
+	enemy_level = wild_level
+
+func level_up():
+	player_level += 10
+	player_monsters["player_monster_1"].level += 10
+	player_monsters["player_monster_2"].level += 10
+	player_monsters["player_monster_3"].level += 10
 
 func handle_end_battle():
 	battle_return = true

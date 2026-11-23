@@ -1,12 +1,9 @@
 class_name Monster
 
 var species: SpeciesResource
-var level: int = 1
+var level: int
 var image: Texture2D:
-	get:
-#		if species == null:
-#			return null
-		return species.image
+	get: return species.image
 
 var nickname: String
 var name: String:

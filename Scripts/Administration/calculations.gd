@@ -12,4 +12,4 @@ static func calculate_monster_turn_order(monster1: Monster, monster2: Monster, m
 static func calculate_monster_stat(base: int, level: int, condition_bonus: float):
 	if condition_bonus == 0 or condition_bonus < 0:
 		condition_bonus = 1
-	return clamp(base * condition_bonus, 1, 1000)
+	return clamp(base * condition_bonus + ((base/50.0)*level), 1, 1000)

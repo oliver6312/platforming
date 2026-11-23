@@ -164,7 +164,7 @@ func update():
 #	status_label.text = bound_monster.get_condition_string()
 	hp_bar.max_value = bound_monster.max_hp
 	hp_bar.value = bound_monster.current_hp
-	hp_label.text = "{hp}/{max_hp}".format({"hp": bound_monster.current_hp, "max_hp": bound_monster.species.base_max_hp})
+	hp_label.text = "{hp}/{max_hp}".format({"hp": bound_monster.current_hp, "max_hp": bound_monster.max_hp})
 	status_label.text = bound_monster.get_condition_string()
 	status_label.hide()
 	

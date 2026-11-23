@@ -4,6 +4,7 @@ class_name SpeciesResource
 @export var name: String
 @export var description: String
 @export var starter_moves: Array[MoveResource]
+#@export var move_classes: Array
 #@export var minimal_height: int
 #@export var maximal_height: int
 #@export var minimal_weight: int

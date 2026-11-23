@@ -98,11 +98,13 @@ func adjust_monster_hitpoints(monster: Monster, amount: int):
 		
 #	Events.on_monster_updated.emit(monster)
 
-func create_monster(species: SpeciesResource, nickname: String = "") -> Monster:
+func create_monster(species: SpeciesResource, level: int, nickname: String = "") -> Monster:
 	var monster = Monster.new()
 	monster.species = species
+	monster.level = level
 	monster.current_hp = monster.max_hp
 	monster.nickname = nickname
+
 
 	var moves: Array[Move] = []
 	
