@@ -39,3 +39,5 @@ signal update_home_menu
 # Events sent from home
 signal request_swap_home_monster
 signal request_swap_adventure_monster
+signal request_swap_home_move
+signal request_swap_adventure_move

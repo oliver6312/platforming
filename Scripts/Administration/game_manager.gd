@@ -49,12 +49,17 @@ var monster_escaped: bool = false
 var swap_eligible_adventure_monster: Monster = null
 var swap_eligible_home_monster: Monster = null
 
+var swap_eligible_adventure_move: Move = null
+var swap_eligible_home_move: Move = null
+
 func _ready():
 	SaveManager.load_data()
 	
 	Events.request_challenge_npc.connect(_start_challenge)
 	Events.request_swap_adventure_monster.connect(assing_swap_eligible_adventure_monster)
 	Events.request_swap_home_monster.connect(assing_swap_eligible_home_monster)
+	Events.request_swap_adventure_move.connect(assing_swap_eligible_adventure_move)
+	Events.request_swap_home_move.connect(assing_swap_eligible_home_move)
 	print_machine()
 
 func set_player_monster():
@@ -129,11 +134,13 @@ func get_wild_level():
 	enemy_level = wild_level
 
 func level_up():
-	player_level += 10
-	player_monsters["player_monster_1"].level += 10
-	player_monsters["player_monster_2"].level += 10
-	player_monsters["player_monster_3"].level += 10
-	for move in moves_about_to_be_unlocked:
+	player_level += 0
+	player_monsters["player_monster_1"].level += 0
+	player_monsters["player_monster_2"].level += 0
+	player_monsters["player_monster_3"].level += 0
+	for resource in moves_about_to_be_unlocked:
+		var move = Move.new()
+		move.resource = resource
 		if !unlocked_moves.has(move):
 			unlocked_moves.append(move)
 
@@ -191,6 +198,14 @@ func assing_swap_eligible_home_monster(swap_picked_monster: Monster):
 	swap_eligible_home_monster = swap_picked_monster
 	maybe_swap_monsters()
 
+func assing_swap_eligible_adventure_move(swap_picked_move: Move):
+	swap_eligible_adventure_move = swap_picked_move
+	maybe_swap_moves()
+
+func assing_swap_eligible_home_move(swap_picked_move: Move):
+	swap_eligible_home_move = swap_picked_move
+	maybe_swap_moves()
+
 func maybe_swap_monsters():
 	if swap_eligible_adventure_monster != null and swap_eligible_home_monster != null:
 		stay_at_home_monsters.erase(swap_eligible_home_monster)
@@ -206,3 +221,19 @@ func maybe_swap_monsters():
 		Events.update_home_menu.emit()
 		swap_eligible_adventure_monster = null
 		swap_eligible_home_monster = null
+
+func maybe_swap_moves():
+	if swap_eligible_adventure_move != null and swap_eligible_home_move != null:
+		if player_monsters["player_monster_1"] == swap_eligible_adventure_monster:
+			player_monsters["player_monster_1"].moves.erase(swap_eligible_adventure_move)
+			player_monsters["player_monster_1"].moves.append(swap_eligible_home_move)
+		if player_monsters["player_monster_2"] == swap_eligible_adventure_monster:
+			player_monsters["player_monster_2"].moves.erase(swap_eligible_adventure_move)
+			player_monsters["player_monster_2"].moves.append(swap_eligible_home_move)
+		if player_monsters["player_monster_3"] == swap_eligible_adventure_monster:
+			player_monsters["player_monster_3"].moves.erase(swap_eligible_adventure_move)
+			player_monsters["player_monster_3"].moves.append(swap_eligible_home_move)
+
+		Events.update_home_menu.emit()
+		swap_eligible_adventure_move = null
+		swap_eligible_home_move = null

@@ -12,6 +12,7 @@ var shows_mons: bool = true
 func _ready() -> void:
 	Events.update_home_menu.connect(instantiate_home_monster_buttons)
 	Events.update_home_menu.connect(instantiate_adventure_monster_buttons)
+	Events.request_swap_adventure_monster.connect(instantiate_adventure_monster_moves_buttons)
 	canvas_layer.hide()
 	instantiate_home_monster_buttons()
 	instantiate_adventure_monster_buttons()
@@ -21,11 +22,9 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("attack") and player_in_door_zone:
 		print("home door activated")
 		open_monster_home_menu()
-		
 
 func open_monster_home_menu():
 	canvas_layer.show()
-	
 
 func instantiate_home_monster_buttons():
 	for node in v_box_container_left.get_children():
@@ -64,7 +63,24 @@ func instantiate_unlocked_moves_buttons():
 		v_box_container_left.add_child(button)
 		button.text = str(GameManager.unlocked_moves[n].name)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-#		button.pressed.connect(func(): Events.request_swap_home_monster.emit(GameManager.unlocked_moves[n]))
+		print(GameManager.unlocked_moves[n])
+		print(GameManager.unlocked_moves[n].name)
+		button.pressed.connect(func(): Events.request_swap_home_move.emit(GameManager.unlocked_moves[n]))
+		n += 1
+
+func instantiate_adventure_monster_moves_buttons(monster: Monster):
+	for node in v_box_container_right.get_children():
+		v_box_container_right.remove_child(node)
+		node.queue_free()
+	var n: int = 0
+	for move in monster.moves:
+		var button = Button.new()
+		v_box_container_right.add_child(button)
+		button.text = str(monster.moves[n].name)
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		print(monster.moves[n])
+		print(monster.moves[n].name)
+		button.pressed.connect(func(): Events.request_swap_adventure_move.emit(monster.moves[n]))
 		n += 1
 
 func _on_body_entered(body: Node2D) -> void:
