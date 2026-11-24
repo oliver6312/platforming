@@ -171,6 +171,16 @@ func get_home_monster_save_data() -> Array:
 			data.append(null)
 	return data
 
+func get_unlocked_move_save_data() -> Array:
+	var data: Array = []
+	
+	for move in unlocked_moves:
+		if move != null:
+			data.append(move.resource.resource_path)
+		else:
+			data.append(null)
+	return data
+
 func load_monster_save_data(data: Dictionary):
 	print("loaded monster from save data")
 	for key in data:
@@ -189,6 +199,20 @@ func load_home_monster_save_data(data: Array):
 			stay_at_home_monsters.append(monster)
 		else:
 			stay_at_home_monsters.append(null)
+
+func load_unlocked_moves_save_data(data: Array):
+	unlocked_moves.clear()
+	print(data)
+
+	for path in data:
+		var move_resource = load(path) as MoveResource
+
+		if move_resource != null:
+			var move := Move.new()
+			move.resource = move_resource
+			unlocked_moves.append(move)
+	print(unlocked_moves)
+	print("stop")
 
 func assing_swap_eligible_adventure_monster(swap_picked_monster: Monster):
 	swap_eligible_adventure_monster = swap_picked_monster

@@ -8,9 +8,12 @@ func save_game():
 		"unlocked_abilities": GameManager.unlocked_abilities,
 		"player_location": GameManager.player_location,
 		"player_level": GameManager.player_level,
+		"unlocked_moves": GameManager.get_unlocked_move_save_data(),
 		"player_monsters": GameManager.get_adventure_monster_save_data(),
 		"home_monsters": GameManager.get_home_monster_save_data()
 	}
+	print(save_data)
+	print("Unlocked moves being saved: ", GameManager.get_unlocked_move_save_data())
 	var file = FileAccess.open(
 		SAVE_PATH,
 		FileAccess.WRITE
@@ -45,9 +48,14 @@ func load_data():
 		"player_level",
 		GameManager.player_level
 	)
+	GameManager.load_unlocked_moves_save_data(
+		save_data.get("unlocked_moves", [])
+	)
 	GameManager.load_monster_save_data(
 		save_data.get("player_monsters", {})
 	)
 	GameManager.load_home_monster_save_data(
 		save_data.get("home_monsters", [])
 	)
+	print("Unlocked moves in GameManager: ", GameManager.unlocked_moves)
+	pass
