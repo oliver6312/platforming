@@ -21,8 +21,8 @@ metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
 [resource]
 script = ExtResource("1_fehpo")
 name = "Gust of Wind"
+element = 1
 area_of_effect = true
 use_effects = Array[ExtResource("2_d31y4")]([SubResource("Resource_p2ioq"), SubResource("Resource_i15jn")])
-element = 1
 rank = [false, true, true]
 metadata/_custom_type_script = "uid://bsgae8faaj7p8"

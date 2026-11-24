@@ -1,6 +1,7 @@
 extends Area2D
 
 var player_in_door_zone = false 
+var shows_mons: bool = true
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 
 @onready var v_box_container_left: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/LeftPanel/VBoxContainer
@@ -53,6 +54,19 @@ func instantiate_adventure_monster_buttons():
 			button.icon = GameManager.player_monsters[mon].image
 			button.pressed.connect(func(): Events.request_swap_adventure_monster.emit(GameManager.player_monsters[mon]))
 
+func instantiate_unlocked_moves_buttons():
+	for node in v_box_container_left.get_children():
+		v_box_container_left.remove_child(node)
+		node.queue_free()
+	var n: int = 0
+	for move in GameManager.unlocked_moves:
+		var button = Button.new()
+		v_box_container_left.add_child(button)
+		button.text = str(GameManager.unlocked_moves[n].name)
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+#		button.pressed.connect(func(): Events.request_swap_home_monster.emit(GameManager.unlocked_moves[n]))
+		n += 1
+
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_in_door_zone = true
@@ -61,3 +75,11 @@ func _on_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_in_door_zone = false
 		canvas_layer.hide()
+
+func _on_move_switch_pressed() -> void:
+	if shows_mons:
+		instantiate_unlocked_moves_buttons()
+		shows_mons = false
+	else:
+		instantiate_home_monster_buttons()
+		shows_mons = true

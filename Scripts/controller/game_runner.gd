@@ -121,14 +121,14 @@ func check_game_end():
 	
 	if !opponent_monsters_remaining:
 		print("win game")
+		if !wild_encounter_combat:
+			GameManager.level_up()
 		Events.game_over.emit(true, false)
 		return true
 	
 	if !player_monsters_remaining:
 		print("lose game")
 		Events.game_over.emit(false, false)
-		if !wild_encounter_combat:
-			GameManager.level_up()
 		return true
 	print(battle_state.all_opponent_monsters)
 	print(battle_state.all_battle_monsters)

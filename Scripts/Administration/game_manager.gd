@@ -114,7 +114,7 @@ func _start_challenge(wild: bool):
 		print(enemy_level)
 	else:
 		# TODO fix npcs so this can work properly
-		enemy_level = 50
+		enemy_level = 1
 		monster4 = MonsterController.create_monster(species_umimmak, enemy_level, "non-evil Steven")
 		monster5 = MonsterController.create_monster(species_natseq, enemy_level, "Fat bastard")
 		monster6 = MonsterController.create_monster(species_uppik, enemy_level, "Sinful Steve")
@@ -133,7 +133,9 @@ func level_up():
 	player_monsters["player_monster_1"].level += 10
 	player_monsters["player_monster_2"].level += 10
 	player_monsters["player_monster_3"].level += 10
-#	unlocked_moves.append()
+	for move in moves_about_to_be_unlocked:
+		if !unlocked_moves.has(move):
+			unlocked_moves.append(move)
 
 func handle_end_battle():
 	battle_return = true

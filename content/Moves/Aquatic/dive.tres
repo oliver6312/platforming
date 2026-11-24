@@ -19,9 +19,9 @@ metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
 [resource]
 script = ExtResource("1_qeg5r")
 name = "Dive"
+element = 8
 target_self_only = true
 use_effects = Array[ExtResource("2_4hxv7")]([SubResource("Resource_cfxxu"), SubResource("Resource_v2itr")])
-element = 8
 rank = [false, true, true]
 target = [false, false, false]
 metadata/_custom_type_script = "uid://bsgae8faaj7p8"

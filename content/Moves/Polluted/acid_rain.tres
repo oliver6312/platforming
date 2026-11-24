@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_w43yy"]
 script = ExtResource("3_fhuc8")
 base_damage = 10
+area_of_effect = true
 metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
 
 [resource]
@@ -15,4 +16,5 @@ name = "Acid Rain"
 element = 5
 area_of_effect = true
 use_effects = Array[ExtResource("2_fhuc8")]([SubResource("Resource_w43yy")])
+rank = [false, false, true]
 metadata/_custom_type_script = "uid://bsgae8faaj7p8"
