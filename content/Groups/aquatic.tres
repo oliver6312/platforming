@@ -5,8 +5,9 @@
 [ext_resource type="Resource" uid="uid://eqm84w0xot2d" path="res://content/Moves/Aquatic/whirlpool.tres" id="2_ijm66"]
 [ext_resource type="Resource" uid="uid://bqi6h3mh41jpm" path="res://content/Moves/Aquatic/wave.tres" id="3_b8emo"]
 [ext_resource type="Resource" uid="uid://baghojk0d5ia1" path="res://content/Moves/Aquatic/dive.tres" id="4_db2m8"]
+[ext_resource type="Resource" uid="uid://bsc0nsf233egr" path="res://content/Moves/Aquatic/synchronized_swimming.tres" id="5_b8emo"]
 
 [resource]
 script = ExtResource("2_2fki6")
-move_pool = Array[ExtResource("1_rv6nc")]([ExtResource("2_ijm66"), ExtResource("3_b8emo"), ExtResource("4_db2m8")])
+move_pool = Array[ExtResource("1_rv6nc")]([ExtResource("2_ijm66"), ExtResource("3_b8emo"), ExtResource("4_db2m8"), ExtResource("5_b8emo")])
 metadata/_custom_type_script = "uid://b8c35uo47dwfb"

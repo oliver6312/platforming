@@ -3,9 +3,10 @@ extends Area2D
 var player_in_door_zone = false 
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 
-@onready var v_box_container: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/LeftPanel/VBoxContainer
+@onready var v_box_container_left: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/LeftPanel/VBoxContainer
+@onready var v_box_container_middle: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/MiddlePanel/VBoxContainer
 @onready var v_box_container_right: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/RightPanel/VBoxContainer
-
+@onready var move_switch: Button = $CanvasLayer/Panel/HBoxContainer/LeftPanel/MoveSwitch
 
 func _ready() -> void:
 	Events.update_home_menu.connect(instantiate_home_monster_buttons)
@@ -26,13 +27,13 @@ func open_monster_home_menu():
 	
 
 func instantiate_home_monster_buttons():
-	for node in v_box_container.get_children():
-		v_box_container.remove_child(node)
+	for node in v_box_container_left.get_children():
+		v_box_container_left.remove_child(node)
 		node.queue_free()
 	var n: int = 0
 	for mon in GameManager.stay_at_home_monsters:
 		var button = Button.new()
-		v_box_container.add_child(button)
+		v_box_container_left.add_child(button)
 		button.text = str(GameManager.stay_at_home_monsters[n].name)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.icon = mon.image
@@ -40,13 +41,13 @@ func instantiate_home_monster_buttons():
 		n += 1
 
 func instantiate_adventure_monster_buttons():
-	for node in v_box_container_right.get_children():
-		v_box_container_right.remove_child(node)
+	for node in v_box_container_middle.get_children():
+		v_box_container_middle.remove_child(node)
 		node.queue_free()
 	for mon in GameManager.player_monsters:
 		if GameManager.player_monsters[mon] != null:
 			var button = Button.new()
-			v_box_container_right.add_child(button)
+			v_box_container_middle.add_child(button)
 			button.text = str(GameManager.player_monsters[mon].name)
 			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			button.icon = GameManager.player_monsters[mon].image

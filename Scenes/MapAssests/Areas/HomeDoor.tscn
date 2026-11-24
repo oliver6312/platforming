@@ -39,24 +39,54 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="LeftPanel" type="Panel" parent="CanvasLayer/Panel/HBoxContainer" unique_id=1423831668]
-custom_minimum_size = Vector2(631, 712)
+custom_minimum_size = Vector2(420, 712)
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/HBoxContainer/LeftPanel" unique_id=186839738]
-layout_mode = 0
-offset_left = -4.0
-offset_right = -4.0
-offset_bottom = 712.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="RightPanel" type="Panel" parent="CanvasLayer/Panel/HBoxContainer" unique_id=261561487]
-custom_minimum_size = Vector2(631, 0)
+[node name="MoveSwitch" type="Button" parent="CanvasLayer/Panel/HBoxContainer/LeftPanel" unique_id=1538593233]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -163.0
+offset_top = -31.0
+offset_right = 163.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Switch from selecting monsters to moves"
+
+[node name="MiddlePanel" type="Panel" parent="CanvasLayer/Panel/HBoxContainer" unique_id=261561487]
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/HBoxContainer/RightPanel" unique_id=1270003531]
-layout_mode = 0
-offset_left = -4.0
-offset_right = -4.0
-offset_bottom = 712.0
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/HBoxContainer/MiddlePanel" unique_id=1270003531]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RightPanel" type="Panel" parent="CanvasLayer/Panel/HBoxContainer" unique_id=1385828097]
+custom_minimum_size = Vector2(420, 712)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/HBoxContainer/RightPanel" unique_id=897602617]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

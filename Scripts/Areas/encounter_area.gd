@@ -6,7 +6,6 @@ extends Area2D
 
 @onready var wild_sphere: Area2D = $WildSphere
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#50% chance to not work

@@ -122,7 +122,6 @@ func check_game_end():
 	if !opponent_monsters_remaining:
 		print("win game")
 		Events.game_over.emit(true, false)
-		
 		return true
 	
 	if !player_monsters_remaining:

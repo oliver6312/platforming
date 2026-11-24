@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://butebljyc3jvp" path="res://Scenes/Character/BaseNpc.tscn" id="8_y1kk7"]
 [ext_resource type="PackedScene" uid="uid://bcmycqy2p663g" path="res://Scenes/MapAssests/Areas/pickup_monster.tscn" id="9_n8q6j"]
 [ext_resource type="PackedScene" uid="uid://dq1jah5ij5ys0" path="res://Scenes/MapAssests/Areas/HomeDoor.tscn" id="10_afk6f"]
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="10_wbe84"]
+[ext_resource type="Resource" uid="uid://bsc0nsf233egr" path="res://content/Moves/Aquatic/synchronized_swimming.tres" id="11_wnkrt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7v14k"]
 texture = ExtResource("1_m2ert")
@@ -584,6 +586,7 @@ position = Vector2(-166, 20)
 character = "Dad"
 greetings = "\"Hello son\""
 battler = true
+moves = Array[ExtResource("10_wbe84")]([ExtResource("11_wnkrt")])
 
 [node name="PickupMonster" parent="." unique_id=1057028307 instance=ExtResource("9_n8q6j")]
 position = Vector2(490, -375)

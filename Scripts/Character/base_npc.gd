@@ -3,8 +3,12 @@ extends Area2D
 @export var character: String
 @export var greetings: String
 @export var battler: bool
+@export var moves: Array[MoveResource]
 
 var player_in_chat_zone = false 
+
+func _ready() -> void:
+	GameManager.moves_about_to_be_unlocked = moves
 
 func _process(_delta):
 	if Input.is_action_just_pressed("attack") and player_in_chat_zone:

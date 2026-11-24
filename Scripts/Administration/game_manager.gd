@@ -36,6 +36,8 @@ var player_monsters: Dictionary = {
 }
 
 var stay_at_home_monsters: Array
+var unlocked_moves: Array
+var moves_about_to_be_unlocked: Array
 
 var monster4: Monster
 var monster5: Monster
@@ -131,6 +133,7 @@ func level_up():
 	player_monsters["player_monster_1"].level += 10
 	player_monsters["player_monster_2"].level += 10
 	player_monsters["player_monster_3"].level += 10
+#	unlocked_moves.append()
 
 func handle_end_battle():
 	battle_return = true

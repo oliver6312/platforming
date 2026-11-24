@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="1_udcb1"]
 [ext_resource type="Script" uid="uid://b8c35uo47dwfb" path="res://Scripts/Resource/move_group_resource.gd" id="2_ckani"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="2_cvo51"]
+[ext_resource type="Resource" uid="uid://bp25jpb61nyt7" path="res://content/Groups/aquatic.tres" id="3_raqi3"]
+[ext_resource type="Resource" uid="uid://wk8qrhuqhi7u" path="res://content/Groups/polluted.tres" id="4_rghsl"]
 [ext_resource type="Resource" uid="uid://co0ewgnr8bchv" path="res://content/Moves/Polluted/acid_rain.tres" id="6_raqi3"]
 [ext_resource type="Resource" uid="uid://drb8olmgttt6h" path="res://content/Moves/Polluted/toxic_gas.tres" id="7_rghsl"]
 [ext_resource type="Resource" uid="uid://cfqqoqgftci3f" path="res://content/Moves/Polluted/escape_cloud.tres" id="8_07eex"]
@@ -13,6 +15,7 @@
 script = ExtResource("1_udcb1")
 name = "Intaxilote"
 starter_moves = Array[ExtResource("2_cvo51")]([ExtResource("6_raqi3"), ExtResource("7_rghsl"), ExtResource("8_07eex"), ExtResource("8_ckani")])
+move_classes = Array[ExtResource("2_ckani")]([ExtResource("3_raqi3"), ExtResource("4_rghsl")])
 base_speed = 100
 base_melee_damage = 10
 base_range_damage = 40
