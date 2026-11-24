@@ -66,6 +66,8 @@ func instantiate_unlocked_moves_buttons():
 		print(GameManager.unlocked_moves[n])
 		print(GameManager.unlocked_moves[n].name)
 		button.pressed.connect(func(): Events.request_swap_home_move.emit(GameManager.unlocked_moves[n]))
+		if !GameManager.swap_eligible_adventure_monster.species.move_pool.has(GameManager.unlocked_moves[n].resource):
+			button.disabled = true
 		n += 1
 
 func instantiate_adventure_monster_moves_buttons(monster: Monster):
@@ -90,6 +92,13 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_in_door_zone = false
+		for node in v_box_container_right.get_children():
+			v_box_container_right.remove_child(node)
+			node.queue_free()
+		GameManager.swap_eligible_adventure_monster = null
+		GameManager.swap_eligible_adventure_move = null
+		GameManager.swap_eligible_home_monster = null
+		GameManager.swap_eligible_home_move = null
 		canvas_layer.hide()
 
 func _on_move_switch_pressed() -> void:

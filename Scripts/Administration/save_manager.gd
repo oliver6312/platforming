@@ -12,7 +12,6 @@ func save_game():
 		"player_monsters": GameManager.get_adventure_monster_save_data(),
 		"home_monsters": GameManager.get_home_monster_save_data()
 	}
-	print(save_data)
 	print("Unlocked moves being saved: ", GameManager.get_unlocked_move_save_data())
 	var file = FileAccess.open(
 		SAVE_PATH,
