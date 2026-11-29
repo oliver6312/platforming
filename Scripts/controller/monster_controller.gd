@@ -18,17 +18,11 @@ func do_monster_turn(monster: Monster, target: Monster, index: int) -> Move:
 
 func on_turn_begun(monster: Monster):
 	for condition in monster.conditions:
-		print("condition.name")
-		print(condition.name)
-		print("condition.duration_remaining")
-		print(condition.duration_remaining)
 		for effect in condition.resource.on_begin_turn_effects:
 			effect._do(monster, monster, condition, battle_state, false)
 		condition.duration_remaining -= 1
 		if condition.duration_remaining <= 0:
 			end_condition(monster, condition)
-		print(condition.name)
-		print(condition.duration_remaining)
 
 func end_condition(monster: Monster, condition: Condition):
 	monster.conditions.remove_at(monster.conditions.find(condition))

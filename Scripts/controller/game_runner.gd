@@ -110,6 +110,7 @@ func check_game_end():
 				GameManager.wild_escaping_monster = i
 		if n == 1:
 			GameManager.monster_escaped = true
+			GameManager.set_monster_hp_minimum()
 			Events.game_over.emit(true, true)
 			return true
 	var opponent_monsters_remaining = battle_state.all_opponent_monsters.any(
@@ -122,6 +123,7 @@ func check_game_end():
 	if !opponent_monsters_remaining:
 		print("win game")
 		if !wild_encounter_combat:
+			GameManager.set_monster_hp_minimum()
 			GameManager.level_up()
 		Events.game_over.emit(true, false)
 		return true

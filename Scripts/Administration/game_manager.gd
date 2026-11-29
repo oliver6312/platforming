@@ -144,6 +144,14 @@ func level_up():
 		if !unlocked_moves.has(move):
 			unlocked_moves.append(move)
 
+func set_monster_hp_minimum():
+	if player_monsters["player_monster_1"].current_hp < (player_monsters["player_monster_1"].max_hp * 0.2):
+		player_monsters["player_monster_2"].current_hp = player_monsters["player_monster_2"].max_hp * 0.2
+	if player_monsters["player_monster_2"].current_hp < (player_monsters["player_monster_2"].max_hp * 0.2):
+		player_monsters["player_monster_1"].current_hp = player_monsters["player_monster_1"].max_hp * 0.2
+	if player_monsters["player_monster_3"].current_hp < (player_monsters["player_monster_3"].max_hp * 0.2):
+		player_monsters["player_monster_3"].current_hp = player_monsters["player_monster_3"].max_hp * 0.2
+
 func handle_end_battle():
 	battle_return = true
 	SaveManager.save_game()
