@@ -10,6 +10,9 @@ var rng: RandomNumberGenerator
 
 var chosen_move_index: int
 
+var available_targets: Array
+var available_move_indices: Array
+
 func _ready():
 	# Connect signal listeners
 	Events.on_ui_ready.connect(setup_model)
@@ -47,13 +50,14 @@ func end_turn():
 	start_turn()
 
 func start_turn():
+	available_move_indices.clear()
+	available_targets.clear()
+	
 	target_selection_mode = false
 	MonsterController.check_defeated_monster()
 
 	battle_state.round_size = battle_state.all_battle_monsters.size()
-
 	battle_state.turn_index += 1
-
 	if battle_state.turn_index >= battle_state.round_size or battle_state.turn_index == battle_state.round_size:
 		end_round()
 
@@ -64,7 +68,13 @@ func start_turn():
 	Events.update_all_monsters.emit()
 	if check_game_end():
 		return
+	
 	Events.start_active_monster_turn.emit(battle_state.active_monster)
+	if battle_state.is_player_turn:
+		print("it is players turn")
+	else:
+		handle_auto_move()
+		print("it is opponents turn")
 	print("new turn finished")
 
 	pass
@@ -82,6 +92,10 @@ func end_round():
 				print(i)
 				effect._do(battle_state.all_battle_monsters[i], battle_state.all_battle_monsters[i], Terrain, battle_state, false)
 				i += 1
+
+func handle_auto_move():
+	available_move_indices.shuffle()
+	handle_move_button_pressed(available_move_indices[0])
 
 func handle_target_monster(target: Monster):
 	MonsterController.do_monster_turn(battle_state.active_monster, target, chosen_move_index)

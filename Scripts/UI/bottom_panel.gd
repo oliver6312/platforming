@@ -50,6 +50,8 @@ func handle_active_monster_ui(active_monster: Monster):
 		move_button_1.text = move_1.name
 		if !active_monster.moves[0].rank[active_monster.battle_position] or active_monster.moves[0].usages == 0:
 			move_button_1.disabled = true
+		else:
+			GameRunner.available_move_indices.append(0)
 
 	if active_monster.moves.size() >= 2:
 		var move_2 = active_monster.moves[1]
@@ -57,6 +59,8 @@ func handle_active_monster_ui(active_monster: Monster):
 		move_button_2.text = move_2.name
 		if !active_monster.moves[1].rank[active_monster.battle_position] or active_monster.moves[1].usages == 0:
 			move_button_2.disabled = true
+		else:
+			GameRunner.available_move_indices.append(1)
 
 	if active_monster.moves.size() >= 3:
 		var move_3 = active_monster.moves[2]
@@ -64,6 +68,8 @@ func handle_active_monster_ui(active_monster: Monster):
 		move_button_3.text = move_3.name
 		if !active_monster.moves[2].rank[active_monster.battle_position] or active_monster.moves[2].usages == 0:
 			move_button_3.disabled = true
+		else:
+			GameRunner.available_move_indices.append(2)
 
 	if active_monster.moves.size() >= 4:
 		var move_4 = active_monster.moves[3]
@@ -71,6 +77,8 @@ func handle_active_monster_ui(active_monster: Monster):
 		move_button_4.text = move_4.name
 		if !active_monster.moves[3].rank[active_monster.battle_position] or active_monster.moves[3].usages == 0:
 			move_button_4.disabled = true
+		else:
+			GameRunner.available_move_indices.append(3)
 
 func _on_move_button_1_pressed() -> void:
 	Events.move_button_pressed.emit(0)

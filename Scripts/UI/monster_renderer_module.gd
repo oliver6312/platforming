@@ -138,6 +138,7 @@ func check_active_monster(selected_monster: Monster):
 			battle_state.is_player_turn = true
 		else:
 			battle_state.is_player_turn = false
+			GameRunner.handle_auto_monster_turn()
 	else:
 		selected = false
 		selection_symbol.visible = false
@@ -267,9 +268,6 @@ func enable_monster_button():
 
 func _on_monster_button_mouse_entered() -> void:
 	monster_data_visibility_switcheroo()
-#	for conditions in bound_monster.conditions:
-#		
-
 func _on_monster_button_mouse_exited() -> void:
 	monster_data_visibility_switcheroo()
 
