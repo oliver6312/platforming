@@ -96,6 +96,9 @@ func end_round():
 func handle_auto_move():
 	available_move_indices.shuffle()
 	handle_move_button_pressed(available_move_indices[0])
+	available_targets.shuffle()
+	handle_target_monster(available_targets[0])
+	end_turn()
 
 func handle_target_monster(target: Monster):
 	MonsterController.do_monster_turn(battle_state.active_monster, target, chosen_move_index)
