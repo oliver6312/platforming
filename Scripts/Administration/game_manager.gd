@@ -133,10 +133,10 @@ func get_wild_level():
 
 
 func level_up():
-	player_level += 0
-	player_monsters["player_monster_1"].level += 0
-	player_monsters["player_monster_2"].level += 0
-	player_monsters["player_monster_3"].level += 0
+	player_level += 10
+	player_monsters["player_monster_1"].level += 10
+	player_monsters["player_monster_2"].level += 10
+	player_monsters["player_monster_3"].level += 10
 	for resource in moves_about_to_be_unlocked:
 		var move = Move.new()
 		move.resource = resource

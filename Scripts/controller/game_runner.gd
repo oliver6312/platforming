@@ -95,8 +95,12 @@ func end_round():
 
 func handle_auto_move():
 	available_move_indices.shuffle()
+	if handle_move_button_pressed(available_move_indices[0]) == null:
+		end_turn()
 	handle_move_button_pressed(available_move_indices[0])
 	available_targets.shuffle()
+	if handle_target_monster(available_targets[0]) == null:
+		end_turn()
 	handle_target_monster(available_targets[0])
 	end_turn()
 

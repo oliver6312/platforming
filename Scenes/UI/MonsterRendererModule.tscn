@@ -53,7 +53,7 @@ position = Vector2(62, -45)
 texture = ExtResource("2_roei1")
 
 [node name="MonsterSprite" type="Sprite2D" parent="Frame" unique_id=979093336]
-position = Vector2(62, -45)
+position = Vector2(61, -64)
 scale = Vector2(2, 2)
 texture = ExtResource("4_yc10i")
 
