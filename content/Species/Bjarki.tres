@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpeciesResource" format=3 uid="uid://es8vdgc6xsdb"]
+
+[ext_resource type="Texture2D" uid="uid://ioxj4hug5ish" path="res://Sprites/Monster/31.png" id="1_pgv45"]
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_x7pd8"]
+[ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_pgv45"]
+
+[resource]
+script = ExtResource("2_pgv45")
+name = "Bjarki"
+base_max_hp = 48
+base_defense = 30
+base_speed = 10
+base_melee_damage = 30
+base_range_damage = 2
+element_one = 2
+element_two = 4
+image = ExtResource("1_pgv45")
+metadata/_custom_type_script = "uid://cv3lai601u55n"

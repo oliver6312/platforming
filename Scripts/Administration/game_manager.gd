@@ -22,8 +22,8 @@ var enemy_level: int
 
 ###monsters
 
-var wild_level_max: int
-var wild_level_min: int
+var wild_level_max: int 
+var wild_level_min: int 
 
 var monster1: Monster 
 var monster2: Monster
@@ -65,9 +65,8 @@ func _ready():
 func set_player_monster():
 	print("set player monsters")
 	var species_ruspin = preload("res://content/Species/Ruspin.tres")
-	var species_intaxilote = preload("res://content/Species/Intaxilote.tres")
 	print(player_monsters)
-	player_monsters["player_monster_1"] = MonsterController.create_monster(species_intaxilote, player_level, "big dog")
+	player_monsters["player_monster_1"] = MonsterController.create_monster(species_ruspin, player_level, "big dog")
 	player_monsters["player_monster_2"] = MonsterController.create_monster(species_ruspin, player_level, "small rat")
 	player_monsters["player_monster_3"] = MonsterController.create_monster(species_ruspin, player_level)
 	monster1 = player_monsters["player_monster_1"]
@@ -119,7 +118,7 @@ func _start_challenge(wild: bool):
 		print(enemy_level)
 	else:
 		# TODO fix npcs so this can work properly
-		enemy_level = 1
+		enemy_level = 50
 		monster4 = MonsterController.create_monster(species_umimmak, enemy_level, "non-evil Steven")
 		monster5 = MonsterController.create_monster(species_natseq, enemy_level, "Fat bastard")
 		monster6 = MonsterController.create_monster(species_uppik, enemy_level, "Sinful Steve")
@@ -129,9 +128,9 @@ func _start_challenge(wild: bool):
 	return
 
 func get_wild_level():
-	var wild_level: int
-	wild_level = randi_range(wild_level_min, wild_level_max)
-	enemy_level = wild_level
+	enemy_level = randi_range(wild_level_min, wild_level_max)
+	print(enemy_level)
+
 
 func level_up():
 	player_level += 0

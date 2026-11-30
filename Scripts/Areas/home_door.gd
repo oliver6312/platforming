@@ -22,6 +22,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("attack") and player_in_door_zone:
 		print("home door activated")
 		open_monster_home_menu()
+		GameManager.heal_player_monster()
 
 func open_monster_home_menu():
 	canvas_layer.show()

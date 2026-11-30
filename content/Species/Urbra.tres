@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SpeciesResource" format=3 uid="uid://co66wm6v62e22"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_d3xfo"]
+[ext_resource type="Texture2D" uid="uid://d300kqd6exfol" path="res://Sprites/Monster/24.png" id="1_i2y64"]
+[ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_i2y64"]
+
+[resource]
+script = ExtResource("2_i2y64")
+name = "Urbra"
+base_max_hp = 55
+base_defense = 5
+base_speed = 10
+base_melee_damage = 30
+element_one = 5
+image = ExtResource("1_i2y64")
+metadata/_custom_type_script = "uid://cv3lai601u55n"

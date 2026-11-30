@@ -123,38 +123,101 @@ func random_encounter_table() -> SpeciesResource:
 	match GameManager.biome:
 		"":
 			return null_table(rolled_number)
+		"Cave":
+			return cave_table(rolled_number)
+		"Peak":
+			return peak_table(rolled_number)
 	return
 
 func null_table(rolled_number: float) -> SpeciesResource:
-	if rolled_number < 0.1:
-		var species = preload("res://content/Species/Intaxilote.tres")
-		return species
 	if rolled_number < 0.2:
-		var species = preload("res://content/Species/Muldvarp.tres")
-		return species
-	if rolled_number < 0.3:
-		var species = preload("res://content/Species/Natseq.tres")
-		return species
-	if rolled_number < 0.4:
-		var species = preload("res://content/Species/Pualavoq.tres")
-		return species
-	if rolled_number < 0.5:
 		var species = preload("res://content/Species/Regens Florae.tres")
 		return species
+	if rolled_number < 0.4:
+		var species = preload("res://content/Species/Ohuu.tres")
+		return species
+	if rolled_number < 0.5:
+		var species = preload("res://content/Species/Spork.tres")
+		return species
 	if rolled_number < 0.6:
-		var species = preload("res://content/Species/Ritari.tres")
+		var species = preload("res://content/Species/Natseq.tres")
 		return species
 	if rolled_number < 0.7:
-		var species = preload("res://content/Species/Ruspin.tres")
+		var species = preload("res://content/Species/Snyx.tres")
 		return species
 	if rolled_number < 0.8:
+		var species = preload("res://content/Species/Mulderine.tres")
+		return species
+	if rolled_number < 1.0:
+		var species = preload("res://content/Species/Umimmak.tres")
+		return species
+	var species1: SpeciesResource = preload("res://content/Species/Uppik.tres")
+	return species1
+
+func cave_table(rolled_number: float) -> SpeciesResource:
+	if rolled_number < 0.1:
+		var species = preload("res://content/Species/Ritari.tres")
+		return species
+	if rolled_number < 0.2:
+		var species = preload("res://content/Species/Ruspin.tres")
+		return species
+	if rolled_number < 0.3:
+		var species = preload("res://content/Species/Muldvarp.tres")
+		return species
+	if rolled_number < 0.4:
+		var species = preload("res://content/Species/Intaxilote.tres")
+		return species
+	if rolled_number < 0.5:
 		var species = preload("res://content/Species/Stjerne.tres")
+		return species
+	if rolled_number < 0.6:
+		var species = preload("res://content/Species/Urbra.tres")
+		return species
+	if rolled_number < 0.7:
+		var species = preload("res://content/Species/Stirit.tres")
+		return species
+	if rolled_number < 0.8:
+		var species = preload("res://content/Species/Snyx.tres")
+		return species
+	if rolled_number < 0.9:
+		var species = preload("res://content/Species/Muldvarp.tres")
+		return species
+	if rolled_number < 1.0:
+		var species = preload("res://content/Species/Muldvarp.tres")
+		return species
+	var species1: SpeciesResource = preload("res://content/Species/Uppik.tres")
+	return species1
+
+func peak_table(rolled_number: float) -> SpeciesResource:
+	if rolled_number < 0.1:
+		var species = preload("res://content/Species/Uppik.tres")
+		return species
+	if rolled_number < 0.2:
+		var species = preload("res://content/Species/Pualavoq.tres")
+		return species
+	if rolled_number < 0.3:
+		var species = preload("res://content/Species/Moonpie.tres")
+		return species
+	if rolled_number < 0.4:
+		var species = preload("res://content/Species/Magbolt.tres")
+		return species
+	if rolled_number < 0.5:
+		var species = preload("res://content/Species/Bjarki.tres")
+		return species
+	if rolled_number < 0.6:
+		var species = preload("res://content/Species/Urbra.tres")
+		return species
+	if rolled_number < 0.7:
+		var species = preload("res://content/Species/Stirit.tres")
+		return species
+	if rolled_number < 0.8:
+		var species = preload("res://content/Species/Snyx.tres")
 		return species
 	if rolled_number < 0.9:
 		var species = preload("res://content/Species/Umimmak.tres")
 		return species
 	if rolled_number < 1.0:
-		var species = preload("res://content/Species/Uppik.tres")
+		var species = preload("res://content/Species/Regens Florae.tres")
 		return species
 	var species1: SpeciesResource = preload("res://content/Species/Uppik.tres")
 	return species1

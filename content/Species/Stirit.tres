@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SpeciesResource" format=3 uid="uid://bolhfhhiugcnx"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_gtw6q"]
+[ext_resource type="Texture2D" uid="uid://cuspmsjveuxmh" path="res://Sprites/Monster/30.png" id="1_ul8lj"]
+[ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_ul8lj"]
+
+[resource]
+script = ExtResource("2_ul8lj")
+name = "Stirit"
+base_defense = 40
+base_speed = 25
+base_melee_damage = 5
+base_range_damage = 30
+element_one = 5
+image = ExtResource("1_ul8lj")
+metadata/_custom_type_script = "uid://cv3lai601u55n"

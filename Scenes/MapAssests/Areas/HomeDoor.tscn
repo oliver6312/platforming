@@ -18,6 +18,7 @@ position = Vector2(0, -24)
 shape = SubResource("RectangleShape2D_vh7fg")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1712808902]
+visible = false
 
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=415114846]
 anchors_preset = 15

@@ -5,7 +5,6 @@ extends Area2D
 @export var wild_level_max: int
 @export var wild_level_min: int
 
-
 func _ready() -> void:
 	GameManager.biome = biome
 	GameManager.wild_level_max = wild_level_max
