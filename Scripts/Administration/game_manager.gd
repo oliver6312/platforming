@@ -154,8 +154,14 @@ func set_monster_hp_minimum():
 func handle_end_battle():
 	battle_return = true
 	SaveManager.save_game()
-	
-	get_tree().change_scene_to_file.call_deferred("res://Scenes/MapAssests/Room/PrototypeLevel.tscn")
+
+	match biome:
+		"":
+			get_tree().change_scene_to_file.call_deferred("res://Scenes/MapAssests/Room/PrototypeLevel.tscn")
+		"Cave":
+			get_tree().change_scene_to_file.call_deferred("res://Scenes/MapAssests/Room/HomeRoom.tscn")
+		"Peak":
+			get_tree().change_scene_to_file.call_deferred("res://Scenes/MapAssests/Room/ThirdRoom.tscn")
 
 func get_adventure_monster_save_data() -> Dictionary:
 	var data = {}
