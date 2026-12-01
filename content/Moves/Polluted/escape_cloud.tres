@@ -15,8 +15,8 @@ metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
 [sub_resource type="Resource" id="Resource_nc4cg"]
 script = ExtResource("5_ekcjr")
 condition_resource = ExtResource("4_7cuvg")
-terrain_element_requirement = 5
 target_self = true
+terrain_element_requirement = 5
 metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
 
 [resource]

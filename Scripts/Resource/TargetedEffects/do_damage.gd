@@ -12,9 +12,6 @@ class_name DoDamage extends TargetedEffect
 @export var bonus_damage_terrain: MonsterElement.Element
 @export var bonus_damage_terrain_percentage: float = 1
 
-@export var terrain_element_requirement: MonsterElement.Element
-@export var target_condition_requirement: ConditionResource
-@export var doer_condition_requirement: ConditionResource
 
 var description: String = "Deals %s base damage" % [str(base_damage)]
 

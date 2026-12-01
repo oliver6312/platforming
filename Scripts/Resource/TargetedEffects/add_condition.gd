@@ -1,9 +1,6 @@
 class_name AddCondition extends TargetedEffect
 
 @export var condition_resource: ConditionResource
-@export var terrain_element_requirement: MonsterElement.Element
-@export var target_condition_requirement: ConditionResource
-@export var doer_condition_requirement: ConditionResource
 
 func _do(doer: Monster, target: Monster, source: Object, battle_state: BattleState, _crit: bool):
 	if !terrain_element_requirement == MonsterElement.Element.NONE:

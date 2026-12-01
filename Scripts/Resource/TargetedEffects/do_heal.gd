@@ -11,10 +11,6 @@ class_name DoHeal extends TargetedEffect
 @export var bonus_heal_terrain_element: MonsterElement.Element
 @export var bonus_heal_terrain_percentage: float = 1.0
 
-@export var terrain_element_requirement: MonsterElement.Element
-@export var target_condition_requirement: ConditionResource
-@export var doer_condition_requirement: ConditionResource
-
 func _do(doer: Monster, target: Monster, source: Object, battle_state: BattleState, crit: bool):
 	if !terrain_element_requirement == MonsterElement.Element.NONE:
 		if !battle_state.active_terrain == null:

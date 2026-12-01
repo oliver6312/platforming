@@ -19,7 +19,7 @@ metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
 
 [resource]
 script = ExtResource("1_5cwa1")
-name = "Synchronized Swimming"
+name = "Synchronized"
 element = 8
 target_ally = true
 use_effects = Array[ExtResource("2_qgdy4")]([SubResource("Resource_y1csa"), SubResource("Resource_dpjel")])

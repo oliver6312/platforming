@@ -36,31 +36,96 @@ func dump_state():
 			effect_string += "Target self. "
 		if effect.area_of_effect:
 			effect_string += "Target entire team. "
-
-
+		if effect.terrain_element_requirement:
+			match effect.terrain_element_requirement:
+				0:
+					effect_string += ""
+				1:
+					effect_string += "If air terrain. "
+				2:
+					effect_string += "If earth terrain. "
+				3:
+					effect_string += "If metal terrain. "
+				4:
+					effect_string += "If plant terrain. "
+				5:
+					effect_string += "If shadow terrain. "
+				6:
+					effect_string += "If snow terrain. "
+				7:
+					effect_string += "If spark terrain. "
+				8:
+					effect_string += "If water terrain. "
 
 		if effect is AddCondition:
-			effect_string += "Add %s condition\n" %[effect.condition_resource.name]
+			if effect.target_condition_requirement:
+				effect_string += "If target has %s " %[effect.target_condition_requirement.name]
+			if effect.doer_condition_requirement:
+				effect_string += "If self has %s " %[effect.doer_condition_requirement.name]
+			effect_string += "add %s condition\n" %[effect.condition_resource.name]
 
 		if effect is CleanseCondition:
-			effect_string += "Remove all conditions\n"
+			if effect.target_condition_requirement:
+				effect_string += "If target has %s " %[effect.target_condition_requirement.name]
+			if effect.doer_condition_requirement:
+				effect_string += "If self has %s " %[effect.doer_condition_requirement.name]
+			effect_string += "remove all conditions\n"
 
 		if effect is DisplaceMonster:
 			if effect.pull:
-				effect_string += "Pull target forward\n"
+				if effect.target_condition_requirement:
+					effect_string += "If target has %s " %[effect.target_condition_requirement.name]
+				if effect.doer_condition_requirement:
+					effect_string += "If self has %s " %[effect.doer_condition_requirement.name]
+
+				effect_string += "pull target forward\n"
+
 			if effect.push:
-				effect_string += "Push target backwards\n"
+				if effect.target_condition_requirement:
+					effect_string += "If target has %s " %[effect.target_condition_requirement.name]
+				if effect.doer_condition_requirement:
+					effect_string += "If self has %s " %[effect.doer_condition_requirement.name]
+
+				effect_string += "push target backwards\n"
+
 			if effect.shuffle:
+				if effect.target_condition_requirement:
+					effect_string += "If target has %s  " %[effect.target_condition_requirement.name]
+				if effect.doer_condition_requirement:
+					effect_string += "If self has %s  " %[effect.doer_condition_requirement.name]
+
 				effect_string += "Randomly shuffle position\n"
 
 		if effect is DoDamage:
-			if effect.melee:
-				effect_string += "Deal %s base melee damage\n" %[effect.base_damage]
+			if effect.target_condition_requirement:
+				effect_string += "If target has %s  " %[effect.target_condition_requirement.name]
+			if effect.doer_condition_requirement:
+				effect_string += "If self has %s " %[effect.doer_condition_requirement.name]
+
+			if effect.ignore_stats:
+				effect_string += "Deal %s total damage\n"
 			else:
-				effect_string += "Deal %s base range damage\n" %[effect.base_damage]
+				if effect.melee:
+					effect_string += "Deal %s base melee damage\n" %[effect.base_damage]
+				else:
+					effect_string += "Deal %s base range damage\n" %[effect.base_damage]
+
+			if effect.bonus_damage_condition:
+				effect_string += "Deal %s% damage if target has " %[effect.bonus_damage_condition_percentage]
+				effect_string += "%s" %[effect.bonus_damage_condition.name]
 
 		if effect is DoHeal:
+			if effect.target_condition_requirement:
+				effect_string += "If target has %s  " %[effect.target_condition_requirement.name]
+			if effect.doer_condition_requirement:
+				effect_string += "If self has %s " %[effect.doer_condition_requirement.name]
+
 			effect_string += "Heal %s hit points\n" %[effect.base_heal]
+
+			if effect.bonus_heal_condition:
+				effect_string += "Heal %s% hp if target has " %[effect.bonus_heal_condition_percentage]
+				effect_string += "%s" %[effect.bonus_heal_condition.name]
+
 
 	var element_dump: String = ""
 	match element:
