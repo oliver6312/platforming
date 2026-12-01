@@ -111,7 +111,7 @@ func dump_state():
 					effect_string += "Deal %s base range damage\n" %[effect.base_damage]
 
 			if effect.bonus_damage_condition:
-				effect_string += "Deal %s% damage if target has " %[effect.bonus_damage_condition_percentage]
+				effect_string += "Deal %s damage if target has " %[effect.bonus_damage_condition_percentage]
 				effect_string += "%s" %[effect.bonus_damage_condition.name]
 
 		if effect is DoHeal:
@@ -123,9 +123,8 @@ func dump_state():
 			effect_string += "Heal %s hit points\n" %[effect.base_heal]
 
 			if effect.bonus_heal_condition:
-				effect_string += "Heal %s% hp if target has " %[effect.bonus_heal_condition_percentage]
+				effect_string += "Heal %s % hp if target has " %[effect.bonus_heal_condition_percentage]
 				effect_string += "%s" %[effect.bonus_heal_condition.name]
-
 
 	var element_dump: String = ""
 	match element:

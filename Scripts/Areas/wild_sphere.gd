@@ -3,7 +3,6 @@ extends Area2D
 var escaping_monster: Monster
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
-
 func _ready() -> void:
 	escaping_monster = GameManager.wild_escaping_monster
 	self.hide()

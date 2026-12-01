@@ -21,6 +21,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("attack") and player_in_door_zone:
 		print("home door activated")
+		instantiate_adventure_monster_buttons()
 		open_monster_home_menu()
 		GameManager.heal_player_monster()
 
@@ -67,8 +68,9 @@ func instantiate_unlocked_moves_buttons():
 		print(GameManager.unlocked_moves[n])
 		print(GameManager.unlocked_moves[n].name)
 		button.pressed.connect(func(): Events.request_swap_home_move.emit(GameManager.unlocked_moves[n]))
-		if !GameManager.swap_eligible_adventure_monster.species.move_pool.has(GameManager.unlocked_moves[n].resource):
-			button.disabled = true
+		if GameManager.swap_eligible_adventure_monster:
+			if !GameManager.swap_eligible_adventure_monster.species.move_pool.has(GameManager.unlocked_moves[n].resource):
+				button.disabled = true
 		n += 1
 
 func instantiate_adventure_monster_moves_buttons(monster: Monster):

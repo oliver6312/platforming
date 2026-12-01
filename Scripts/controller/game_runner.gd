@@ -97,10 +97,12 @@ func handle_auto_move():
 	available_move_indices.shuffle()
 	if available_move_indices.is_empty():
 		end_turn()
+		return
 	handle_move_button_pressed(available_move_indices[0])
 	available_targets.shuffle()
 	if available_targets.is_empty():
 		end_turn()
+		return
 	handle_target_monster(available_targets[0])
 	end_turn()
 
