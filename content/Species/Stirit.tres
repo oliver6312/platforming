@@ -7,7 +7,8 @@
 [resource]
 script = ExtResource("2_ul8lj")
 name = "Stirit"
-base_defense = 40
+base_max_hp = 30
+base_defense = 30
 base_speed = 25
 base_melee_damage = 5
 base_range_damage = 30

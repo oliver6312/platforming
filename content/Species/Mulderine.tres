@@ -9,8 +9,7 @@
 script = ExtResource("2_ncx0i")
 name = "Mulderine"
 starter_moves = Array[ExtResource("1_wt8g7")]([ExtResource("4_3laai")])
-base_max_hp = 28
-base_defense = 28
+base_defense = 36
 base_speed = 2
 base_melee_damage = 22
 element_one = 2

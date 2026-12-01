@@ -60,8 +60,9 @@ texture = ExtResource("4_yc10i")
 [node name="MonsterSpriteGrey" type="Sprite2D" parent="Frame" unique_id=1764912943]
 visible = false
 material = SubResource("ShaderMaterial_yc10i")
-position = Vector2(62, -45)
+position = Vector2(61, -64)
 scale = Vector2(2, 2)
+texture = ExtResource("4_yc10i")
 
 [node name="TargetSprite" type="Sprite2D" parent="Frame" unique_id=279721663]
 visible = false

@@ -32,10 +32,19 @@ func dump_state():
 	var effect_string = ""
 
 	for effect in resource.use_effects:
+		if effect.target_self:
+			effect_string += "Target self. "
+		if effect.area_of_effect:
+			effect_string += "Target entire team. "
+
+
+
 		if effect is AddCondition:
 			effect_string += "Add %s condition\n" %[effect.condition_resource.name]
+
 		if effect is CleanseCondition:
 			effect_string += "Remove all conditions\n"
+
 		if effect is DisplaceMonster:
 			if effect.pull:
 				effect_string += "Pull target forward\n"
@@ -43,11 +52,13 @@ func dump_state():
 				effect_string += "Push target backwards\n"
 			if effect.shuffle:
 				effect_string += "Randomly shuffle position\n"
+
 		if effect is DoDamage:
 			if effect.melee:
 				effect_string += "Deal %s base melee damage\n" %[effect.base_damage]
 			else:
 				effect_string += "Deal %s base range damage\n" %[effect.base_damage]
+
 		if effect is DoHeal:
 			effect_string += "Heal %s hit points\n" %[effect.base_heal]
 
@@ -77,6 +88,12 @@ func dump_state():
 		"name": name,
 		"element": element_dump,
 		"rank": rank,
-		"target": target,
+		"target": target_display(),
 		"effect": effect_string
 	})
+
+func target_display():
+	if target_self_only:
+		return "Self"
+	else:
+		return target
