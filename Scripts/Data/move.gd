@@ -64,6 +64,13 @@ func dump_state():
 				effect_string += "If self has %s " %[effect.doer_condition_requirement.name]
 			effect_string += "add %s condition\n" %[effect.condition_resource.name]
 
+		if effect is AddTerrain:
+			if effect.target_condition_requirement:
+				effect_string += "If target has %s " %[effect.target_condition_requirement.name]
+			if effect.doer_condition_requirement:
+				effect_string += "If self has %s " %[effect.doer_condition_requirement.name]
+			effect_string += "add %s terrain\n" %[effect.terrain_resource.element]
+
 		if effect is CleanseCondition:
 			if effect.target_condition_requirement:
 				effect_string += "If target has %s " %[effect.target_condition_requirement.name]

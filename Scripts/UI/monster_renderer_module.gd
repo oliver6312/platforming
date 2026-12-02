@@ -242,7 +242,7 @@ func check_available_target(pressed_move: Move):
 
 #checks if conditon makes it untargetable (range/melee)
 	for condition in bound_monster.conditions:
-		if condition.resource.flying and pressed_move.resource.melee:
+		if condition.resource.flight and pressed_move.resource.melee:
 			disable_monster_button()
 			return
 		if condition.resource.swimming and !pressed_move.resource.melee:

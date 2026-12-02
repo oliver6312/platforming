@@ -8,11 +8,13 @@
 [sub_resource type="Resource" id="Resource_ukgiu"]
 script = ExtResource("4_rvsaq")
 condition_resource = ExtResource("3_wvbnu")
+area_of_effect = true
 metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
 
 [sub_resource type="Resource" id="Resource_b18an"]
 script = ExtResource("4_rvsaq")
 condition_resource = ExtResource("3_wvbnu")
+area_of_effect = true
 metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
 
 [resource]
