@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://dqc5rnc24084e"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_ywual"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_eiaok"]
+[ext_resource type="Resource" uid="uid://byyb3kh6c1bik" path="res://content/Conditions/unbreakable.tres" id="3_sna7v"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="4_m5701"]
+[ext_resource type="Resource" uid="uid://bku5m4st780uw" path="res://content/Conditions/evasive.tres" id="5_nd0o3"]
+[ext_resource type="Resource" uid="uid://dm5ry075jju4a" path="res://content/Conditions/accelerated.tres" id="6_tjusj"]
+
+[sub_resource type="Resource" id="Resource_4jm0e"]
+script = ExtResource("4_m5701")
+condition_resource = ExtResource("3_sna7v")
+terrain_element_requirement = 7
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_532dn"]
+script = ExtResource("4_m5701")
+condition_resource = ExtResource("5_nd0o3")
+terrain_element_requirement = 7
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_nu4tu"]
+script = ExtResource("4_m5701")
+condition_resource = ExtResource("6_tjusj")
+terrain_element_requirement = 7
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_ywual")
+name = "Pyromaniac"
+element = 7
+target_self_only = true
+use_effects = Array[ExtResource("2_eiaok")]([SubResource("Resource_4jm0e"), SubResource("Resource_532dn"), SubResource("Resource_nu4tu")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

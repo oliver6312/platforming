@@ -6,11 +6,12 @@
 [ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="4_kffx8"]
 [ext_resource type="Resource" uid="uid://baghojk0d5ia1" path="res://content/Moves/Aquatic/dive.tres" id="5_jnrmk"]
 [ext_resource type="Resource" uid="uid://cytqr8i8i8csf" path="res://content/Moves/Social/dance.tres" id="6_5uqsr"]
+[ext_resource type="Resource" uid="uid://m8nqjmf6em40" path="res://content/Moves/Weather/hurricane.tres" id="7_rq8yo"]
 
 [resource]
 script = ExtResource("1_iw04t")
 name = "Pualavoq"
-starter_moves = Array[ExtResource("2_xbaxb")]([ExtResource("4_kffx8"), ExtResource("5_jnrmk"), ExtResource("6_5uqsr"), null])
+starter_moves = Array[ExtResource("2_xbaxb")]([ExtResource("4_kffx8"), ExtResource("5_jnrmk"), ExtResource("6_5uqsr"), ExtResource("7_rq8yo")])
 base_defense = 15
 base_speed = 25
 base_melee_damage = 15

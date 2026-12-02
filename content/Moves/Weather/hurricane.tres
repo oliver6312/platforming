@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://m8nqjmf6em40"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_fx8ls"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_0cuif"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="3_s6iyg"]
+[ext_resource type="Script" uid="uid://bflqwr3faiduo" path="res://Scripts/Resource/TargetedEffects/add_terrain.gd" id="4_q68en"]
+[ext_resource type="Resource" uid="uid://b5cd8mnriu8uq" path="res://content/Terrains/storm.tres" id="5_wsdkq"]
+
+[sub_resource type="Resource" id="Resource_sukxo"]
+script = ExtResource("3_s6iyg")
+shuffle = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[sub_resource type="Resource" id="Resource_2i7fj"]
+script = ExtResource("4_q68en")
+terrain_resource = ExtResource("5_wsdkq")
+metadata/_custom_type_script = "uid://bflqwr3faiduo"
+
+[resource]
+script = ExtResource("1_fx8ls")
+name = "Hurricane"
+element = 1
+use_effects = Array[ExtResource("2_0cuif")]([SubResource("Resource_sukxo"), SubResource("Resource_2i7fj")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

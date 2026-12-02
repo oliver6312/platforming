@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://btwb1j6n6kqt1"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_gsc72"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_1wu7b"]
+[ext_resource type="Resource" uid="uid://wj2pt4m3hf24" path="res://content/Conditions/immovable.tres" id="3_7v6f1"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="4_1kigd"]
+[ext_resource type="Resource" uid="uid://cerityx328csp" path="res://content/Conditions/stealth.tres" id="6_7prg2"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="7_2dg2r"]
+[ext_resource type="Script" uid="uid://bflqwr3faiduo" path="res://Scripts/Resource/TargetedEffects/add_terrain.gd" id="8_iyd6v"]
+[ext_resource type="Resource" uid="uid://cybjvcxj86reo" path="res://content/Terrains/frigid.tres" id="9_7prg2"]
+
+[sub_resource type="Resource" id="Resource_v4u7p"]
+script = ExtResource("4_1kigd")
+condition_resource = ExtResource("3_7v6f1")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_4y5iw"]
+script = ExtResource("4_1kigd")
+condition_resource = ExtResource("6_7prg2")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_1b8an"]
+script = ExtResource("7_2dg2r")
+base_damage = 5
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_2dg2r"]
+script = ExtResource("8_iyd6v")
+terrain_resource = ExtResource("9_7prg2")
+metadata/_custom_type_script = "uid://bflqwr3faiduo"
+
+[resource]
+script = ExtResource("1_gsc72")
+name = "Avalanche"
+element = 6
+area_of_effect = true
+use_effects = Array[ExtResource("2_1wu7b")]([SubResource("Resource_v4u7p"), SubResource("Resource_4y5iw"), SubResource("Resource_1b8an"), SubResource("Resource_2dg2r")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://cspxup35btj2a" path="res://content/Conditions/tunneled.tres" id="3_tp3ts"]
 [ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="4_cu6wr"]
 [ext_resource type="Resource" uid="uid://cerityx328csp" path="res://content/Conditions/stealth.tres" id="5_1sqml"]
+[ext_resource type="Resource" uid="uid://wj2pt4m3hf24" path="res://content/Conditions/immovable.tres" id="6_cu6wr"]
 
 [sub_resource type="Resource" id="Resource_af5ok"]
 script = ExtResource("4_cu6wr")
@@ -16,10 +17,15 @@ script = ExtResource("4_cu6wr")
 condition_resource = ExtResource("5_1sqml")
 metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
 
+[sub_resource type="Resource" id="Resource_1sqml"]
+script = ExtResource("4_cu6wr")
+condition_resource = ExtResource("6_cu6wr")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
 [resource]
 script = ExtResource("1_bgexr")
 name = "Tunnel"
 element = 2
 melee = true
-use_effects = Array[ExtResource("2_570av")]([SubResource("Resource_af5ok"), SubResource("Resource_g1mrl")])
+use_effects = Array[ExtResource("2_570av")]([SubResource("Resource_af5ok"), SubResource("Resource_g1mrl"), SubResource("Resource_1sqml")])
 metadata/_custom_type_script = "uid://bsgae8faaj7p8"

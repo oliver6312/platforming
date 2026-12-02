@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://buypcnqmy3cbu"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_1nmbj"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_o4u6n"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="3_pk788"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="4_uwh7e"]
+
+[sub_resource type="Resource" id="Resource_riv62"]
+script = ExtResource("3_pk788")
+base_damage = 10
+bonus_damage_terrain = 5
+bonus_damage_terrain_percentage = 2.0
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_n1xbp"]
+script = ExtResource("4_uwh7e")
+pull = true
+terrain_element_requirement = 5
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[resource]
+script = ExtResource("1_1nmbj")
+name = "Shadow Tendril"
+element = 5
+use_effects = Array[ExtResource("2_o4u6n")]([SubResource("Resource_riv62"), SubResource("Resource_n1xbp")])
+rank = [false, true, true]
+target = [false, true, true]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

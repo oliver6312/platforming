@@ -133,7 +133,6 @@ func get_wild_level():
 	enemy_level = randi_range(wild_level_min, wild_level_max)
 	print(enemy_level)
 
-
 func level_up():
 	player_level += 10
 	player_monsters["player_monster_1"].level += 10

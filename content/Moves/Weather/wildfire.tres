@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://pu3h46krxalv"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_5vc00"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_p5w6p"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="3_inemo"]
+[ext_resource type="Script" uid="uid://bflqwr3faiduo" path="res://Scripts/Resource/TargetedEffects/add_terrain.gd" id="4_63yxd"]
+[ext_resource type="Resource" uid="uid://kovqc2lm6otq" path="res://content/Terrains/inferno.tres" id="5_7t7jh"]
+
+[sub_resource type="Resource" id="Resource_3ta4g"]
+script = ExtResource("3_inemo")
+base_damage = 10
+area_of_effect = true
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_jy73n"]
+script = ExtResource("4_63yxd")
+terrain_resource = ExtResource("5_7t7jh")
+metadata/_custom_type_script = "uid://bflqwr3faiduo"
+
+[resource]
+script = ExtResource("1_5vc00")
+name = "Wildfire"
+element = 7
+area_of_effect = true
+use_effects = Array[ExtResource("2_p5w6p")]([SubResource("Resource_3ta4g"), SubResource("Resource_jy73n")])
+rank = [false, false, true]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"
