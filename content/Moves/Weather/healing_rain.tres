@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://6belebyn7egn"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_mx453"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_1iis2"]
+[ext_resource type="Script" uid="uid://nr33b14vsq80" path="res://Scripts/Resource/TargetedEffects/do_heal.gd" id="3_1gq1t"]
+[ext_resource type="Script" uid="uid://bflqwr3faiduo" path="res://Scripts/Resource/TargetedEffects/add_terrain.gd" id="4_p3vyq"]
+[ext_resource type="Resource" uid="uid://d32b5mj1mfex6" path="res://content/Terrains/soaked.tres" id="5_4drc1"]
+
+[sub_resource type="Resource" id="Resource_i5bj3"]
+script = ExtResource("3_1gq1t")
+base_heal = 10
+bonus_heal_terrain_element = 4
+bonus_heal_terrain_percentage = 2.0
+area_of_effect = true
+metadata/_custom_type_script = "uid://nr33b14vsq80"
+
+[sub_resource type="Resource" id="Resource_t87i7"]
+script = ExtResource("4_p3vyq")
+terrain_resource = ExtResource("5_4drc1")
+metadata/_custom_type_script = "uid://bflqwr3faiduo"
+
+[resource]
+script = ExtResource("1_mx453")
+name = "Healing Rain"
+element = 8
+target_ally = true
+area_of_effect = true
+use_effects = Array[ExtResource("2_1iis2")]([SubResource("Resource_i5bj3"), SubResource("Resource_t87i7")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cpp22glh8tku5" path="res://Sprites/Monster/32.png" id="1_ncx0i"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_wt8g7"]
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_ncx0i"]
-[ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/frost_bite.tres" id="4_3laai"]
+[ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="4_3laai"]
 
 [resource]
 script = ExtResource("2_ncx0i")

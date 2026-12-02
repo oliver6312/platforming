@@ -13,7 +13,7 @@
 script = ExtResource("1_udcb1")
 name = "Intaxilote"
 starter_moves = Array[ExtResource("2_cvo51")]([ExtResource("6_raqi3"), ExtResource("7_rghsl"), ExtResource("8_07eex"), ExtResource("8_ckani")])
-move_pool = Array[ExtResource("2_cvo51")]([ExtResource("3_raqi3"), ExtResource("6_raqi3"), ExtResource("8_07eex"), ExtResource("7_rghsl")])
+move_pool = Array[ExtResource("2_cvo51")]([ExtResource("3_raqi3"), ExtResource("6_raqi3"), ExtResource("7_rghsl"), ExtResource("8_07eex")])
 base_speed = 100
 base_melee_damage = 10
 base_range_damage = 40

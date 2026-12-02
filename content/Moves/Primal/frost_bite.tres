@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://cgenijyfskm6q"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_5uflp"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_2xgeh"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="3_gntu1"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="4_2xgeh"]
+[ext_resource type="Resource" uid="uid://corbttqfyms51" path="res://content/Conditions/frozen.tres" id="4_gntu1"]
+
+[sub_resource type="Resource" id="Resource_ji6fd"]
+script = ExtResource("3_gntu1")
+base_damage = 20
+melee = true
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_gntu1"]
+script = ExtResource("4_2xgeh")
+condition_resource = ExtResource("4_gntu1")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_5uflp")
+name = "Frost Bite"
+element = 6
+melee = true
+use_effects = Array[ExtResource("2_2xgeh")]([SubResource("Resource_ji6fd"), SubResource("Resource_gntu1")])
+rank = [true, false, false]
+target = [true, true, false]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

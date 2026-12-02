@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://bh3a762htvn8s"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_b4qwy"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_qin3s"]
+[ext_resource type="Script" uid="uid://bjrafgmh878km" path="res://Scripts/Resource/TargetedEffects/cleanse_condition.gd" id="3_m13it"]
+[ext_resource type="Resource" uid="uid://dyf1dqh6bojvr" path="res://content/Conditions/nutured.tres" id="4_bmqk4"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="5_7hj58"]
+[ext_resource type="Script" uid="uid://nr33b14vsq80" path="res://Scripts/Resource/TargetedEffects/do_heal.gd" id="6_ycanx"]
+
+[sub_resource type="Resource" id="Resource_ua46t"]
+script = ExtResource("3_m13it")
+metadata/_custom_type_script = "uid://bjrafgmh878km"
+
+[sub_resource type="Resource" id="Resource_evac5"]
+script = ExtResource("5_7hj58")
+condition_resource = ExtResource("4_bmqk4")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_b3alo"]
+script = ExtResource("6_ycanx")
+base_heal = 10
+metadata/_custom_type_script = "uid://nr33b14vsq80"
+
+[resource]
+script = ExtResource("1_b4qwy")
+name = "Spirit Nuture"
+element = 1
+target_ally = true
+use_effects = Array[ExtResource("2_qin3s")]([SubResource("Resource_ua46t"), SubResource("Resource_evac5"), SubResource("Resource_b3alo")])
+rank = [true, true, false]
+target = [false, true, true]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

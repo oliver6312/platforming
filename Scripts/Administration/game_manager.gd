@@ -65,8 +65,9 @@ func _ready():
 func set_player_monster():
 	print("set player monsters")
 	var species_ruspin = preload("res://content/Species/Ruspin.tres")
+	var species_bjarki = preload("res://content/Species/Bjarki.tres")
 	print(player_monsters)
-	player_monsters["player_monster_1"] = MonsterController.create_monster(species_ruspin, player_level, "big dog")
+	player_monsters["player_monster_1"] = MonsterController.create_monster(species_bjarki, player_level, "big dog")
 	player_monsters["player_monster_2"] = MonsterController.create_monster(species_ruspin, player_level, "small rat")
 	player_monsters["player_monster_3"] = MonsterController.create_monster(species_ruspin, player_level)
 	monster1 = player_monsters["player_monster_1"]

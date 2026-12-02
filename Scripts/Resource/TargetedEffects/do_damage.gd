@@ -118,6 +118,7 @@ func get_amount(doer: Monster, target: Monster, source: Object, battle_state: Ba
 	for condition in target.conditions:
 		if condition.resource == bonus_damage_condition:
 			bonus_damage_condition_total = bonus_damage_condition_percentage
+		
 
 	if !battle_state.active_terrain == null:
 		if battle_state.active_terrain.resource.element == bonus_damage_terrain:

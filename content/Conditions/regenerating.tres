@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ConditionResource" format=3 uid="uid://cfwdhqog602hy"]
+
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="1_a6i2l"]
+[ext_resource type="Script" uid="uid://x2s2xwhft1pa" path="res://Scripts/Resource/condition_resource.gd" id="2_4tvg5"]
+[ext_resource type="Script" uid="uid://nr33b14vsq80" path="res://Scripts/Resource/TargetedEffects/do_heal.gd" id="2_ol5q0"]
+[ext_resource type="Script" uid="uid://dgc26v65rmebn" path="res://Scripts/Resource/stat_modifier.gd" id="3_ol5q0"]
+
+[sub_resource type="Resource" id="Resource_evq6b"]
+script = ExtResource("2_ol5q0")
+base_heal = 10
+metadata/_custom_type_script = "uid://nr33b14vsq80"
+
+[resource]
+script = ExtResource("2_4tvg5")
+name = "Regenerating"
+on_begin_turn_effects = Array[ExtResource("1_a6i2l")]([SubResource("Resource_evq6b")])
+short_name = "RGN"
+metadata/_custom_type_script = "uid://x2s2xwhft1pa"
