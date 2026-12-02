@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://dhejfxlg1po1m"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_f6mgb"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_d2phg"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="3_k6vhp"]
+[ext_resource type="Resource" uid="uid://b0kjm3gixrwnn" path="res://content/Conditions/poisoned.tres" id="4_rn86v"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="5_5gp11"]
+
+[sub_resource type="Resource" id="Resource_v8qlk"]
+script = ExtResource("3_k6vhp")
+base_damage = 20
+melee = true
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_h651y"]
+script = ExtResource("5_5gp11")
+condition_resource = ExtResource("4_rn86v")
+terrain_element_requirement = 8
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_f6mgb")
+name = "Rusty Skewer"
+element = 3
+melee = true
+use_effects = Array[ExtResource("2_d2phg")]([SubResource("Resource_v8qlk"), SubResource("Resource_h651y")])
+rank = [true, true, false]
+target = [true, true, false]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

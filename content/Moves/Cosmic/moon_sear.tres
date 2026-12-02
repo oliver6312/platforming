@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://buityswyiq2qt"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_0gfqy"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_kp11b"]
+[ext_resource type="Script" uid="uid://bjrafgmh878km" path="res://Scripts/Resource/TargetedEffects/cleanse_condition.gd" id="3_44uw2"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="4_c3ify"]
+[ext_resource type="Resource" uid="uid://ciqd0frywwhia" path="res://content/Conditions/weird_gravity.tres" id="5_p25bb"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="6_4b00q"]
+
+[sub_resource type="Resource" id="Resource_gjafe"]
+script = ExtResource("3_44uw2")
+metadata/_custom_type_script = "uid://bjrafgmh878km"
+
+[sub_resource type="Resource" id="Resource_rooku"]
+script = ExtResource("4_c3ify")
+base_damage = 20
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_q37jx"]
+script = ExtResource("6_4b00q")
+condition_resource = ExtResource("5_p25bb")
+target_self = true
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_0gfqy")
+name = "Moon Sear"
+element = 7
+use_effects = Array[ExtResource("2_kp11b")]([SubResource("Resource_gjafe"), SubResource("Resource_rooku"), SubResource("Resource_q37jx")])
+rank = [false, true, true]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

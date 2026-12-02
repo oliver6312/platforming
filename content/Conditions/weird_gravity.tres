@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ConditionResource" format=3 uid="uid://ciqd0frywwhia"]
+
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="1_hdnmh"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="2_tlscm"]
+[ext_resource type="Script" uid="uid://x2s2xwhft1pa" path="res://Scripts/Resource/condition_resource.gd" id="2_w6c86"]
+[ext_resource type="Script" uid="uid://dgc26v65rmebn" path="res://Scripts/Resource/stat_modifier.gd" id="3_tlscm"]
+
+[sub_resource type="Resource" id="Resource_gpia2"]
+script = ExtResource("2_tlscm")
+pull = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[resource]
+script = ExtResource("2_w6c86")
+name = "Weird Gravity"
+on_begin_turn_effects = Array[ExtResource("1_hdnmh")]([SubResource("Resource_gpia2")])
+short_name = "WRD"
+metadata/_custom_type_script = "uid://x2s2xwhft1pa"

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://dygwajoj2gao8"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_1r0vv"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_5nmcc"]
+[ext_resource type="Resource" uid="uid://cspxup35btj2a" path="res://content/Conditions/tunneled.tres" id="3_tetxp"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="4_brl83"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="5_niqke"]
+[ext_resource type="Resource" uid="uid://cerityx328csp" path="res://content/Conditions/stealth.tres" id="6_xopuy"]
+
+[sub_resource type="Resource" id="Resource_wwfko"]
+script = ExtResource("4_brl83")
+base_damage = 30
+melee = true
+doer_condition_requirement = ExtResource("3_tetxp")
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_sqwyv"]
+script = ExtResource("5_niqke")
+condition_resource = ExtResource("3_tetxp")
+doer_condition_requirement = ExtResource("3_tetxp")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_i1nha"]
+script = ExtResource("5_niqke")
+condition_resource = ExtResource("6_xopuy")
+doer_condition_requirement = ExtResource("3_tetxp")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_1r0vv")
+name = "Pull Below"
+element = 2
+melee = true
+use_effects = Array[ExtResource("2_5nmcc")]([SubResource("Resource_wwfko"), SubResource("Resource_sqwyv"), SubResource("Resource_i1nha")])
+rank = [true, true, false]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

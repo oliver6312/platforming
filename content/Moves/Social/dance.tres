@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://cytqr8i8i8csf"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_i7s0v"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_6o2cs"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="3_6o2cs"]
+[ext_resource type="Resource" uid="uid://dm5ry075jju4a" path="res://content/Conditions/accelerated.tres" id="4_lt0t4"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="5_vixs4"]
+[ext_resource type="Resource" uid="uid://cfwdhqog602hy" path="res://content/Conditions/regenerating.tres" id="6_0bxwv"]
+
+[sub_resource type="Resource" id="Resource_pdbal"]
+script = ExtResource("3_6o2cs")
+shuffle = true
+target_self = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[sub_resource type="Resource" id="Resource_p3txr"]
+script = ExtResource("5_vixs4")
+condition_resource = ExtResource("4_lt0t4")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_803an"]
+script = ExtResource("5_vixs4")
+condition_resource = ExtResource("6_0bxwv")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_i7s0v")
+name = "Dance"
+target_ally = true
+area_of_effect = true
+use_effects = Array[ExtResource("2_6o2cs")]([SubResource("Resource_pdbal"), SubResource("Resource_p3txr"), SubResource("Resource_803an")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://cmlpu74u3ijln"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_y7dt4"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_poeap"]
+[ext_resource type="Resource" uid="uid://cerityx328csp" path="res://content/Conditions/stealth.tres" id="3_7oq61"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="4_0n3si"]
+
+[sub_resource type="Resource" id="Resource_fh81d"]
+script = ExtResource("4_0n3si")
+base_damage = 20
+doer_condition_requirement = ExtResource("3_7oq61")
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[resource]
+script = ExtResource("1_y7dt4")
+name = "Ambush"
+element = 5
+melee = true
+use_effects = Array[ExtResource("2_poeap")]([SubResource("Resource_fh81d")])
+rank = [true, true, false]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

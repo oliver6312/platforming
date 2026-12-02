@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://dlgronyfghu2h"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_i3vaa"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_4cnw5"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="3_886u6"]
+[ext_resource type="Resource" uid="uid://brh8mwvqdt8mv" path="res://content/Conditions/paralyzed.tres" id="4_htccy"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="4_n6q2b"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="5_htccy"]
+
+[sub_resource type="Resource" id="Resource_vdcwt"]
+script = ExtResource("3_886u6")
+base_damage = 15
+melee = true
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_r04n5"]
+script = ExtResource("4_n6q2b")
+condition_resource = ExtResource("4_htccy")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_rndk5"]
+script = ExtResource("5_htccy")
+pull = true
+target_self = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[resource]
+script = ExtResource("1_i3vaa")
+name = "Shock Charge"
+element = 7
+melee = true
+use_effects = Array[ExtResource("2_4cnw5")]([SubResource("Resource_vdcwt"), SubResource("Resource_r04n5"), SubResource("Resource_rndk5")])
+rank = [false, true, true]
+target = [true, true, false]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

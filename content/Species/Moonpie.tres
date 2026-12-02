@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_g0vga"]
 [ext_resource type="Texture2D" uid="uid://dgp7uyndhy5y" path="res://Sprites/Monster/25.png" id="1_jysl7"]
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_jysl7"]
-[ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="4_cxphf"]
+[ext_resource type="Resource" uid="uid://bquc6h8kaqktd" path="res://content/Moves/Airborne/to_the_sky!.tres" id="5_nhkol"]
+[ext_resource type="Resource" uid="uid://dnbr5o2rr0hi5" path="res://content/Moves/Cosmic/starfall.tres" id="6_b4luv"]
+[ext_resource type="Resource" uid="uid://buityswyiq2qt" path="res://content/Moves/Cosmic/moon_sear.tres" id="7_b4luv"]
+[ext_resource type="Resource" uid="uid://ccosmkapn3kab" path="res://content/Moves/gust_of_wind.tres" id="7_t2d7m"]
 
 [resource]
 script = ExtResource("2_jysl7")
 name = "Moonpie"
-starter_moves = Array[ExtResource("1_g0vga")]([ExtResource("4_cxphf")])
+starter_moves = Array[ExtResource("1_g0vga")]([ExtResource("5_nhkol"), ExtResource("6_b4luv"), ExtResource("7_b4luv"), ExtResource("7_t2d7m")])
 base_max_hp = 30
 base_defense = 10
 base_speed = 30

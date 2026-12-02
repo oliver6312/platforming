@@ -240,6 +240,15 @@ func check_available_target(pressed_move: Move):
 			disable_monster_button()
 			return
 
+#checks if conditon makes it untargetable (range/melee)
+	for condition in bound_monster.conditions:
+		if condition.resource.flying and pressed_move.resource.melee:
+			disable_monster_button()
+			return
+		if condition.resource.swimming and !pressed_move.resource.melee:
+			disable_monster_button()
+			return
+
 #if it is not ally targeting, all targeting or self targeting then run generic:
 	if battle_state.is_player_turn:
 		if belongs_to_player or !target[monster_position]:

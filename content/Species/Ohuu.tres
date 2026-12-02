@@ -3,12 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://bxqi05di72w1y" path="res://Sprites/Monster/27.png" id="1_8tpav"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_alu12"]
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_8tpav"]
-[ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="4_mpby1"]
+[ext_resource type="Resource" uid="uid://bhl7pl0hq3fcr" path="res://content/Moves/Primal/peck.tres" id="4_mk164"]
+[ext_resource type="Resource" uid="uid://bh3a762htvn8s" path="res://content/Moves/Shamanic/spirit_nuture.tres" id="5_qlr5w"]
+[ext_resource type="Resource" uid="uid://bn45c6l178hmo" path="res://content/Moves/Airborne/night_flight.tres" id="6_qlr5w"]
+[ext_resource type="Resource" uid="uid://cmlpu74u3ijln" path="res://content/Moves/Underhanded/ambush.tres" id="7_o7urv"]
 
 [resource]
 script = ExtResource("2_8tpav")
 name = "Ohuu"
-starter_moves = Array[ExtResource("1_alu12")]([ExtResource("4_mpby1")])
+starter_moves = Array[ExtResource("1_alu12")]([ExtResource("4_mk164"), ExtResource("5_qlr5w"), ExtResource("6_qlr5w"), ExtResource("7_o7urv")])
 base_max_hp = 45
 base_speed = 10
 base_melee_damage = 25

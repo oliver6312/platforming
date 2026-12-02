@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://bhl7pl0hq3fcr"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_see7o"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_ganh4"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="3_ganh4"]
+
+[sub_resource type="Resource" id="Resource_elp0p"]
+script = ExtResource("3_ganh4")
+base_damage = 5
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_yyqb0"]
+script = ExtResource("3_ganh4")
+base_damage = 5
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_lskg5"]
+script = ExtResource("3_ganh4")
+base_damage = 5
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[resource]
+script = ExtResource("1_see7o")
+name = "Peck"
+melee = true
+use_effects = Array[ExtResource("2_ganh4")]([SubResource("Resource_elp0p"), SubResource("Resource_yyqb0"), SubResource("Resource_lskg5")])
+rank = [true, true, false]
+target = [true, true, false]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

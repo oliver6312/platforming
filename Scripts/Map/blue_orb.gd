@@ -20,7 +20,6 @@ func _ready() -> void:
 	pass
 
 func _on_body_entered(body: Node2D) -> void:
-	GameManager.level_up()
 	if body.is_in_group("player"):
 		print("player exits room")
 		match unlocks:

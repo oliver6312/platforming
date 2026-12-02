@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://bp7bpk3a8nhjl"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_7xp4f"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_sp1vx"]
+[ext_resource type="Resource" uid="uid://byyb3kh6c1bik" path="res://content/Conditions/unbreakable.tres" id="3_8gxlf"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="4_5cuo6"]
+
+[sub_resource type="Resource" id="Resource_uleyw"]
+script = ExtResource("4_5cuo6")
+condition_resource = ExtResource("3_8gxlf")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_bvipd"]
+script = ExtResource("4_5cuo6")
+condition_resource = ExtResource("3_8gxlf")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_7xp4f")
+name = "Iron Will"
+element = 3
+target_self_only = true
+use_effects = Array[ExtResource("2_sp1vx")]([SubResource("Resource_uleyw"), SubResource("Resource_bvipd")])
+rank = [true, true, false]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

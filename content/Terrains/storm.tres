@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TerrainResource" format=3 uid="uid://b5cd8mnriu8uq"]
+
+[ext_resource type="Script" uid="uid://brkt2a4wwje8x" path="res://Scripts/Resource/terrain_resource.gd" id="1_uih3a"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_4gb3q"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="3_4gb3q"]
+
+[sub_resource type="Resource" id="Resource_4crj4"]
+script = ExtResource("3_4gb3q")
+shuffle = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[resource]
+script = ExtResource("1_uih3a")
+name = "Storm"
+use_effects = Array[ExtResource("2_4gb3q")]([SubResource("Resource_4crj4")])
+element = 1
+metadata/_custom_type_script = "uid://brkt2a4wwje8x"

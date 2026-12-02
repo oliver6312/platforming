@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://dht6luoure6c7"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_cc8q0"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_7svmi"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="3_2rqu3"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="4_pov65"]
+[ext_resource type="Resource" uid="uid://bku5m4st780uw" path="res://content/Conditions/evasive.tres" id="5_saiea"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="6_7pdh5"]
+
+[sub_resource type="Resource" id="Resource_6vyhr"]
+script = ExtResource("3_2rqu3")
+pull = true
+target_self = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[sub_resource type="Resource" id="Resource_om1mj"]
+script = ExtResource("4_pov65")
+base_damage = 20
+melee = true
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_ytwuw"]
+script = ExtResource("6_7pdh5")
+condition_resource = ExtResource("5_saiea")
+target_self = true
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_cc8q0")
+name = "En Garde"
+element = 3
+melee = true
+use_effects = Array[ExtResource("2_7svmi")]([SubResource("Resource_6vyhr"), SubResource("Resource_om1mj"), SubResource("Resource_ytwuw")])
+rank = [false, false, true]
+target = [true, true, false]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

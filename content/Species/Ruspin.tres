@@ -3,15 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://bmabxtukom7an" path="res://Sprites/Monster/7.png" id="1_rnkie"]
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="1_ub4il"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="2_rnkie"]
-[ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="4_e38kp"]
-[ext_resource type="Resource" uid="uid://4hss2wsjr3um" path="res://content/Moves/tranquil_song.tres" id="5_3eiin"]
-[ext_resource type="Resource" uid="uid://ccosmkapn3kab" path="res://content/Moves/gust_of_wind.tres" id="6_ymoo6"]
-[ext_resource type="Resource" uid="uid://du6414rxjact4" path="res://content/Moves/vacuum_orb.tres" id="7_aiaw3"]
+[ext_resource type="Resource" uid="uid://bhl7pl0hq3fcr" path="res://content/Moves/Primal/peck.tres" id="4_k3ukt"]
+[ext_resource type="Resource" uid="uid://dj67gllokvqhn" path="res://content/Moves/Tunneled/absorb_dirt.tres" id="5_1asad"]
+[ext_resource type="Resource" uid="uid://dhejfxlg1po1m" path="res://content/Moves/Underhanded/rusty_skewer.tres" id="6_e38kp"]
+[ext_resource type="Resource" uid="uid://fvlnul8jc6pv" path="res://content/Moves/Tunneled/tunnel.tres" id="7_3eiin"]
 
 [resource]
 script = ExtResource("1_ub4il")
 name = "Ruspin"
-starter_moves = Array[ExtResource("2_rnkie")]([ExtResource("4_e38kp"), ExtResource("5_3eiin"), ExtResource("6_ymoo6"), ExtResource("7_aiaw3")])
+starter_moves = Array[ExtResource("2_rnkie")]([ExtResource("4_k3ukt"), ExtResource("5_1asad"), ExtResource("6_e38kp"), ExtResource("7_3eiin")])
 base_max_hp = 35
 base_defense = 25
 base_speed = 15

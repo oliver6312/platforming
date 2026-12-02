@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://dj67gllokvqhn"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_yxic7"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_os52h"]
+[ext_resource type="Script" uid="uid://nr33b14vsq80" path="res://Scripts/Resource/TargetedEffects/do_heal.gd" id="3_a2vqt"]
+[ext_resource type="Resource" uid="uid://cfwdhqog602hy" path="res://content/Conditions/regenerating.tres" id="4_wmq05"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="5_fmjft"]
+
+[sub_resource type="Resource" id="Resource_663al"]
+script = ExtResource("3_a2vqt")
+base_heal = 100
+terrain_element_requirement = 2
+metadata/_custom_type_script = "uid://nr33b14vsq80"
+
+[sub_resource type="Resource" id="Resource_uqo8g"]
+script = ExtResource("5_fmjft")
+condition_resource = ExtResource("4_wmq05")
+terrain_element_requirement = 2
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_yxic7")
+name = "Absorb Dirt"
+element = 2
+target_self_only = true
+use_effects = Array[ExtResource("2_os52h")]([SubResource("Resource_663al"), SubResource("Resource_uqo8g")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://0jgtjrfat7ol"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_ecqgi"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_1247i"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="3_2m4ub"]
+[ext_resource type="Resource" uid="uid://brh8mwvqdt8mv" path="res://content/Conditions/paralyzed.tres" id="4_bcdsi"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="5_ga2yr"]
+
+[sub_resource type="Resource" id="Resource_2o0qa"]
+script = ExtResource("3_2m4ub")
+base_damage = 10
+terrain_element_requirement = 1
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[sub_resource type="Resource" id="Resource_o2vrj"]
+script = ExtResource("5_ga2yr")
+condition_resource = ExtResource("4_bcdsi")
+terrain_element_requirement = 1
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_ecqgi")
+name = "Lightning Bolt"
+element = 7
+use_effects = Array[ExtResource("2_1247i")]([SubResource("Resource_2o0qa"), SubResource("Resource_o2vrj")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

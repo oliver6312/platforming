@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ConditionResource" format=3 uid="uid://cceth8bkhou6n"]
+
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="1_ygspj"]
+[ext_resource type="Script" uid="uid://x2s2xwhft1pa" path="res://Scripts/Resource/condition_resource.gd" id="2_r648q"]
+[ext_resource type="Script" uid="uid://dgc26v65rmebn" path="res://Scripts/Resource/stat_modifier.gd" id="3_mnl3m"]
+
+[sub_resource type="Resource" id="Resource_ygspj"]
+script = ExtResource("3_mnl3m")
+stat = 3
+modifier = 1.3
+metadata/_custom_type_script = "uid://dgc26v65rmebn"
+
+[resource]
+script = ExtResource("2_r648q")
+name = "Flying"
+element = 1
+stat_modifiers = Array[ExtResource("3_mnl3m")]([SubResource("Resource_ygspj")])
+flight = true
+metadata/_custom_type_script = "uid://x2s2xwhft1pa"

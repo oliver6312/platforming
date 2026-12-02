@@ -3,12 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://cpp22glh8tku5" path="res://Sprites/Monster/32.png" id="1_ncx0i"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_wt8g7"]
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_ncx0i"]
-[ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="4_3laai"]
+[ext_resource type="Resource" uid="uid://d4jkctmtl23yw" path="res://content/Moves/Primal/crush.tres" id="4_3laai"]
+[ext_resource type="Resource" uid="uid://bp7bpk3a8nhjl" path="res://content/Moves/Knight/iron_will.tres" id="5_3hrtk"]
+[ext_resource type="Resource" uid="uid://b3mjvpswodd2y" path="res://content/Moves/Primal/mud_wrestle.tres" id="6_u6jkh"]
+[ext_resource type="Resource" uid="uid://dj67gllokvqhn" path="res://content/Moves/Tunneled/absorb_dirt.tres" id="7_57b2f"]
 
 [resource]
 script = ExtResource("2_ncx0i")
 name = "Mulderine"
-starter_moves = Array[ExtResource("1_wt8g7")]([ExtResource("4_3laai")])
+starter_moves = Array[ExtResource("1_wt8g7")]([ExtResource("4_3laai"), ExtResource("5_3hrtk"), ExtResource("6_u6jkh"), ExtResource("7_57b2f")])
 base_defense = 36
 base_speed = 2
 base_melee_damage = 22

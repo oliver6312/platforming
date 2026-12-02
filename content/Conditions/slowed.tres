@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ConditionResource" format=3 uid="uid://dntbaouu1biox"]
+
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="1_la6nq"]
+[ext_resource type="Script" uid="uid://x2s2xwhft1pa" path="res://Scripts/Resource/condition_resource.gd" id="2_3iyc3"]
+[ext_resource type="Script" uid="uid://dgc26v65rmebn" path="res://Scripts/Resource/stat_modifier.gd" id="3_qhles"]
+
+[sub_resource type="Resource" id="Resource_la6nq"]
+script = ExtResource("3_qhles")
+stat = 3
+modifier = 0.5
+metadata/_custom_type_script = "uid://dgc26v65rmebn"
+
+[resource]
+script = ExtResource("2_3iyc3")
+name = "Slowed"
+stat_modifiers = Array[ExtResource("3_qhles")]([SubResource("Resource_la6nq")])
+short_name = "SLW"
+metadata/_custom_type_script = "uid://x2s2xwhft1pa"

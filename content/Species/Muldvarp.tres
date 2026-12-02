@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="1_6daih"]
 [ext_resource type="Texture2D" uid="uid://b3ai1ljc83rea" path="res://Sprites/Monster/8.png" id="1_epjhn"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="2_epjhn"]
-[ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="4_btsp7"]
+[ext_resource type="Resource" uid="uid://dj67gllokvqhn" path="res://content/Moves/Tunneled/absorb_dirt.tres" id="4_btsp7"]
+[ext_resource type="Resource" uid="uid://fvlnul8jc6pv" path="res://content/Moves/Tunneled/tunnel.tres" id="5_8g11m"]
+[ext_resource type="Resource" uid="uid://b5au03cvnkwks" path="res://content/Moves/Tunneled/cave_in.tres" id="6_01h5n"]
+[ext_resource type="Resource" uid="uid://dygwajoj2gao8" path="res://content/Moves/Tunneled/pull_below.tres" id="7_01h5n"]
 
 [resource]
 script = ExtResource("1_6daih")
 name = "Muldvarp"
-starter_moves = Array[ExtResource("2_epjhn")]([ExtResource("4_btsp7")])
+starter_moves = Array[ExtResource("2_epjhn")]([ExtResource("4_btsp7"), ExtResource("5_8g11m"), ExtResource("6_01h5n"), ExtResource("7_01h5n")])
 base_defense = 25
 base_speed = 10
 base_melee_damage = 15

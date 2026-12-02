@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://bn45c6l178hmo"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_5utfn"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_bnfpb"]
+[ext_resource type="Resource" uid="uid://cerityx328csp" path="res://content/Conditions/stealth.tres" id="3_4bfbd"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="4_mnvgt"]
+[ext_resource type="Resource" uid="uid://cceth8bkhou6n" path="res://content/Conditions/flying.tres" id="5_ve8cp"]
+
+[sub_resource type="Resource" id="Resource_ac5fi"]
+script = ExtResource("4_mnvgt")
+condition_resource = ExtResource("3_4bfbd")
+terrain_element_requirement = 5
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_m6fvy"]
+script = ExtResource("4_mnvgt")
+condition_resource = ExtResource("5_ve8cp")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_5utfn")
+name = "Night Flight"
+element = 5
+target_self_only = true
+use_effects = Array[ExtResource("2_bnfpb")]([SubResource("Resource_ac5fi"), SubResource("Resource_m6fvy")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

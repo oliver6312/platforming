@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://cu5ny5va2dlbi"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_yssk4"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_m70aq"]
+[ext_resource type="Resource" uid="uid://rjlu570nvb8k" path="res://content/Conditions/increased_melee.tres" id="3_7qjlb"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="4_qiy0m"]
+[ext_resource type="Resource" uid="uid://uuwwa8st0y4e" path="res://content/Conditions/increased_range.tres" id="5_7cfdx"]
+[ext_resource type="Resource" uid="uid://x65it088y40q" path="res://content/Conditions/increased_defense.tres" id="6_74trm"]
+
+[sub_resource type="Resource" id="Resource_2qnb0"]
+script = ExtResource("4_qiy0m")
+condition_resource = ExtResource("3_7qjlb")
+terrain_element_requirement = 7
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_3175d"]
+script = ExtResource("4_qiy0m")
+condition_resource = ExtResource("5_7cfdx")
+terrain_element_requirement = 7
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_1pipl"]
+script = ExtResource("4_qiy0m")
+condition_resource = ExtResource("6_74trm")
+terrain_element_requirement = 7
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_yssk4")
+name = "Forge Steel"
+element = 3
+target_ally = true
+area_of_effect = true
+use_effects = Array[ExtResource("2_m70aq")]([SubResource("Resource_2qnb0"), SubResource("Resource_3175d"), SubResource("Resource_1pipl")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

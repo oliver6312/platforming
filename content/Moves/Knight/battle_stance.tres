@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://bnpm8f5r267qg"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_pgby5"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_kg3cs"]
+[ext_resource type="Resource" uid="uid://bku5m4st780uw" path="res://content/Conditions/evasive.tres" id="3_l2leu"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="4_n0g6b"]
+[ext_resource type="Resource" uid="uid://rjlu570nvb8k" path="res://content/Conditions/increased_melee.tres" id="5_7fflg"]
+[ext_resource type="Resource" uid="uid://dm5ry075jju4a" path="res://content/Conditions/accelerated.tres" id="6_fxbkf"]
+
+[sub_resource type="Resource" id="Resource_a7020"]
+script = ExtResource("4_n0g6b")
+condition_resource = ExtResource("3_l2leu")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_7y2bc"]
+script = ExtResource("4_n0g6b")
+condition_resource = ExtResource("5_7fflg")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_yn31a"]
+script = ExtResource("4_n0g6b")
+condition_resource = ExtResource("6_fxbkf")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_pgby5")
+name = "Battle Stance"
+melee = true
+target_self_only = true
+use_effects = Array[ExtResource("2_kg3cs")]([SubResource("Resource_a7020"), SubResource("Resource_7y2bc"), SubResource("Resource_yn31a")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

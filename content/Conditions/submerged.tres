@@ -8,6 +8,6 @@
 script = ExtResource("2_4y6l0")
 name = "Submerged"
 element = 8
-untargetable = true
+swimming = true
 short_name = "SBM"
 metadata/_custom_type_script = "uid://x2s2xwhft1pa"

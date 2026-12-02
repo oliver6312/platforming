@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://bjqy5hhk7imvf"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_pix7x"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_52yem"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="3_5y3pd"]
+[ext_resource type="Resource" uid="uid://bku5m4st780uw" path="res://content/Conditions/evasive.tres" id="4_mplw2"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="5_ocydi"]
+[ext_resource type="Resource" uid="uid://dm5ry075jju4a" path="res://content/Conditions/accelerated.tres" id="6_eggw5"]
+
+[sub_resource type="Resource" id="Resource_hc730"]
+script = ExtResource("3_5y3pd")
+push = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[sub_resource type="Resource" id="Resource_fh57s"]
+script = ExtResource("5_ocydi")
+condition_resource = ExtResource("4_mplw2")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_2dji0"]
+script = ExtResource("5_ocydi")
+condition_resource = ExtResource("6_eggw5")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_pix7x")
+name = "Spring"
+target_self_only = true
+use_effects = Array[ExtResource("2_52yem")]([SubResource("Resource_hc730"), SubResource("Resource_fh57s"), SubResource("Resource_2dji0")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

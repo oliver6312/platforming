@@ -3,12 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://b7juh7ad0dl8a" path="res://Sprites/Monster/1m.png" id="1_k1r2w"]
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="1_w648n"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="2_k1r2w"]
-[ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="4_y7sqc"]
+[ext_resource type="Resource" uid="uid://6belebyn7egn" path="res://content/Moves/Weather/healing_rain.tres" id="4_y7sqc"]
+[ext_resource type="Resource" uid="uid://dht6luoure6c7" path="res://content/Moves/Knight/en_garde.tres" id="5_et1bv"]
+[ext_resource type="Resource" uid="uid://bjqy5hhk7imvf" path="res://content/Moves/Primal/spring.tres" id="6_elglx"]
+[ext_resource type="Resource" uid="uid://cm0jb5e7usxw5" path="res://content/Moves/Knight/royal_blessing.tres" id="7_syymu"]
 
 [resource]
 script = ExtResource("1_w648n")
 name = "Regens Florae"
-starter_moves = Array[ExtResource("2_k1r2w")]([ExtResource("4_y7sqc")])
+starter_moves = Array[ExtResource("2_k1r2w")]([ExtResource("4_y7sqc"), ExtResource("5_et1bv"), ExtResource("6_elglx"), ExtResource("7_syymu")])
 base_max_hp = 35
 base_defense = 15
 base_speed = 30

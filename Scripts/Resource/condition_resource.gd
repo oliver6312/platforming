@@ -9,4 +9,6 @@ class_name ConditionResource extends Resource
 @export var restrained: bool
 @export var evasion: bool
 @export var always_targetable: bool
+@export var swimming: bool
+@export var flight: bool
 @export var short_name: String

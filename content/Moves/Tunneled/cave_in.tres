@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://b5au03cvnkwks"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_8ygxi"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_epqsx"]
+[ext_resource type="Resource" uid="uid://cspxup35btj2a" path="res://content/Conditions/tunneled.tres" id="3_iddxe"]
+[ext_resource type="Script" uid="uid://bflqwr3faiduo" path="res://Scripts/Resource/TargetedEffects/add_terrain.gd" id="4_ppl3c"]
+[ext_resource type="Resource" uid="uid://cpkd7n3crmvpj" path="res://content/Terrains/subterranean.tres" id="5_6pjq5"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="6_h4l72"]
+
+[sub_resource type="Resource" id="Resource_gyr1q"]
+script = ExtResource("4_ppl3c")
+terrain_resource = ExtResource("5_6pjq5")
+doer_condition_requirement = ExtResource("3_iddxe")
+metadata/_custom_type_script = "uid://bflqwr3faiduo"
+
+[sub_resource type="Resource" id="Resource_uk7f4"]
+script = ExtResource("6_h4l72")
+base_damage = 8
+melee = true
+area_of_effect = true
+doer_condition_requirement = ExtResource("3_iddxe")
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[resource]
+script = ExtResource("1_8ygxi")
+name = "Cave In"
+element = 2
+melee = true
+area_of_effect = true
+use_effects = Array[ExtResource("2_epqsx")]([SubResource("Resource_gyr1q"), SubResource("Resource_uk7f4")])
+rank = [true, false, false]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

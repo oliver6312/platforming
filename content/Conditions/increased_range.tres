@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ConditionResource" format=3 uid="uid://uuwwa8st0y4e"]
+
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="1_uxfjb"]
+[ext_resource type="Script" uid="uid://x2s2xwhft1pa" path="res://Scripts/Resource/condition_resource.gd" id="2_biqwm"]
+[ext_resource type="Script" uid="uid://dgc26v65rmebn" path="res://Scripts/Resource/stat_modifier.gd" id="3_k4p3p"]
+
+[sub_resource type="Resource" id="Resource_uxfjb"]
+script = ExtResource("3_k4p3p")
+stat = 1
+modifier = 1.5
+metadata/_custom_type_script = "uid://dgc26v65rmebn"
+
+[resource]
+script = ExtResource("2_biqwm")
+name = "Increased Range"
+stat_modifiers = Array[ExtResource("3_k4p3p")]([SubResource("Resource_uxfjb")])
+short_name = "IRN"
+metadata/_custom_type_script = "uid://x2s2xwhft1pa"
