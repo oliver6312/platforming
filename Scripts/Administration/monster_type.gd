@@ -26,14 +26,14 @@ const DAMAGE_MODIFIER_BY_EFFECT: Dictionary[Effectiveness, float] = {
 
 const EFFECTIVENESS_BY_ELEMENT: Dictionary[Element, Dictionary] = {
 	Element.AIR: {
-		Element.AIR: Effectiveness.STRONG,
+		Element.AIR: Effectiveness.WEAK,
 		Element.EARTH: Effectiveness.WEAK,
 		Element.SHADOW: Effectiveness.WEAK,
 		Element.SPARK: Effectiveness.STRONG
 	},
 	Element.EARTH: {
 		Element.AIR: Effectiveness.STRONG,
-		Element.EARTH: Effectiveness.STRONG,
+		Element.EARTH: Effectiveness.WEAK,
 		Element.METAL: Effectiveness.WEAK,
 		Element.PLANT: Effectiveness.WEAK,
 		Element.SPARK: Effectiveness.STRONG,
@@ -41,7 +41,7 @@ const EFFECTIVENESS_BY_ELEMENT: Dictionary[Element, Dictionary] = {
 	},
 	Element.METAL: {
 		Element.EARTH: Effectiveness.STRONG,
-		Element.METAL: Effectiveness.STRONG,
+		Element.METAL: Effectiveness.WEAK,
 		Element.PLANT: Effectiveness.STRONG,
 		Element.SHADOW: Effectiveness.STRONG,
 		Element.SNOW: Effectiveness.WEAK,
@@ -51,7 +51,7 @@ const EFFECTIVENESS_BY_ELEMENT: Dictionary[Element, Dictionary] = {
 	Element.PLANT: {
 		Element.EARTH: Effectiveness.STRONG,
 		Element.METAL: Effectiveness.WEAK,
-		Element.PLANT: Effectiveness.STRONG,
+		Element.PLANT: Effectiveness.WEAK,
 		Element.SHADOW: Effectiveness.WEAK,
 		Element.SNOW: Effectiveness.WEAK,
 		Element.SPARK: Effectiveness.WEAK,
@@ -61,7 +61,7 @@ const EFFECTIVENESS_BY_ELEMENT: Dictionary[Element, Dictionary] = {
 		Element.AIR: Effectiveness.STRONG,
 		Element.METAL: Effectiveness.WEAK,
 		Element.PLANT: Effectiveness.STRONG,
-		Element.SHADOW: Effectiveness.STRONG,
+		Element.SHADOW: Effectiveness.WEAK,
 		Element.SNOW: Effectiveness.WEAK,
 		Element.SPARK: Effectiveness.WEAK,
 		Element.WATER: Effectiveness.STRONG
@@ -69,7 +69,7 @@ const EFFECTIVENESS_BY_ELEMENT: Dictionary[Element, Dictionary] = {
 	Element.SNOW: {
 		Element.METAL: Effectiveness.STRONG,
 		Element.PLANT: Effectiveness.STRONG,
-		Element.SNOW: Effectiveness.STRONG,
+		Element.SNOW: Effectiveness.WEAK,
 		Element.SPARK: Effectiveness.WEAK,
 		Element.WATER: Effectiveness.STRONG
 	},

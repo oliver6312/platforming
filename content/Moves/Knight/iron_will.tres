@@ -22,4 +22,5 @@ element = 3
 target_self_only = true
 use_effects = Array[ExtResource("2_sp1vx")]([SubResource("Resource_uleyw"), SubResource("Resource_bvipd")])
 rank = [true, true, false]
+single_use = true
 metadata/_custom_type_script = "uid://bsgae8faaj7p8"
