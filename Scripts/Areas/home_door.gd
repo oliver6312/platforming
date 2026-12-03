@@ -25,7 +25,9 @@ func _process(_delta: float) -> void:
 		GameManager.heal_player_monster()
 
 func open_monster_home_menu():
-
+	SaveManager.save_game()
+	if GameManager.player_monsters["player_monster_1"] == null:
+		GameManager.set_player_monster()
 	canvas_layer.show()
 
 func instantiate_home_monster_buttons():

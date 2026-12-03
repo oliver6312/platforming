@@ -104,8 +104,6 @@ func get_amount(doer: Monster, target: Monster, source: Object, battle_state: Ba
 	if crit:
 		print("get crit, idiot!")
 
-	var type_advantage_coefficient = MonsterElement.get_element_advantage_coefficient(element, target.element_one)
-
 	for condition in target.conditions:
 		if condition.resource == bonus_heal_condition:
 			bonus_heal_condition_total = bonus_heal_condition_percentage
@@ -114,6 +112,6 @@ func get_amount(doer: Monster, target: Monster, source: Object, battle_state: Ba
 		if battle_state.active_terrain.resource.element == bonus_heal_terrain_element:
 			bonus_heal_terrain_total = bonus_heal_terrain_percentage
 
-	var amt = clamp((base_heal) * type_advantage_coefficient * crit_coefficient * bonus_heal_condition_total * bonus_heal_terrain_total, 0, 1000)
-	Events.on_monster_damaged.emit(target, amt, crit, type_advantage_coefficient)
+	var amt = clamp((base_heal) * crit_coefficient * bonus_heal_condition_total * bonus_heal_terrain_total, 0, 1000)
+	Events.on_monster_damaged.emit(target, amt, crit, 1)
 	return amt
