@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://60114rn6o47l"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_bo384"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_vtmip"]
+[ext_resource type="Resource" uid="uid://b0kjm3gixrwnn" path="res://content/Conditions/poisoned.tres" id="3_n4kx3"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="4_6v4ee"]
+[ext_resource type="Script" uid="uid://byrxcxi8a7u4b" path="res://Scripts/Resource/TargetedEffects/do_damage.gd" id="5_n4kx3"]
+
+[sub_resource type="Resource" id="Resource_6ap72"]
+script = ExtResource("4_6v4ee")
+condition_resource = ExtResource("3_n4kx3")
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[sub_resource type="Resource" id="Resource_6v4ee"]
+script = ExtResource("5_n4kx3")
+metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
+
+[resource]
+script = ExtResource("1_bo384")
+name = "Poison Spit"
+element = 5
+use_effects = Array[ExtResource("2_vtmip")]([SubResource("Resource_6ap72"), SubResource("Resource_6v4ee")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

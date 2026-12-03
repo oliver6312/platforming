@@ -17,5 +17,5 @@ name = "Ambush"
 element = 5
 melee = true
 use_effects = Array[ExtResource("2_poeap")]([SubResource("Resource_fh81d")])
-rank = [true, true, false]
+rank = [false, true, true]
 metadata/_custom_type_script = "uid://bsgae8faaj7p8"

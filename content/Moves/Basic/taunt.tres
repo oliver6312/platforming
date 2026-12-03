@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://bmgh2hoa50nw4"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_qewfb"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_k3c2x"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="3_ovq2v"]
+[ext_resource type="Resource" uid="uid://rjlu570nvb8k" path="res://content/Conditions/increased_melee.tres" id="4_cj7kk"]
+[ext_resource type="Script" uid="uid://bii8d8hi5bdwr" path="res://Scripts/Resource/TargetedEffects/add_condition.gd" id="5_m6x14"]
+
+[sub_resource type="Resource" id="Resource_8h216"]
+script = ExtResource("3_ovq2v")
+pull = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[sub_resource type="Resource" id="Resource_shcd6"]
+script = ExtResource("5_m6x14")
+condition_resource = ExtResource("4_cj7kk")
+target_self = true
+metadata/_custom_type_script = "uid://bii8d8hi5bdwr"
+
+[resource]
+script = ExtResource("1_qewfb")
+name = "Taunt"
+use_effects = Array[ExtResource("2_k3c2x")]([SubResource("Resource_8h216"), SubResource("Resource_shcd6")])
+target = [false, true, true]
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

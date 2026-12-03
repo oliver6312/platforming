@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://bquc6h8kaqktd" path="res://content/Moves/Airborne/to_the_sky!.tres" id="4_orkwf"]
 [ext_resource type="Resource" uid="uid://dlgronyfghu2h" path="res://content/Moves/Primal/shock_charge.tres" id="5_ipf54"]
 [ext_resource type="Resource" uid="uid://0jgtjrfat7ol" path="res://content/Moves/Weather/lightning_bolt.tres" id="6_mtk68"]
-[ext_resource type="Resource" uid="uid://bhl7pl0hq3fcr" path="res://content/Moves/Primal/peck.tres" id="7_hks25"]
+[ext_resource type="Resource" uid="uid://bhl7pl0hq3fcr" path="res://content/Moves/Basic/peck.tres" id="7_hks25"]
 
 [resource]
 script = ExtResource("2_ll305")

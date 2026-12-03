@@ -13,7 +13,7 @@ metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
 
 [sub_resource type="Resource" id="Resource_ogw6e"]
 script = ExtResource("4_dc525")
-base_damage = 25
+base_damage = 20
 terrain_element_requirement = 8
 metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
 
@@ -23,5 +23,4 @@ name = "Wave"
 element = 8
 use_effects = Array[ExtResource("2_a5j8v")]([SubResource("Resource_iqdjp"), SubResource("Resource_ogw6e")])
 rank = [false, true, true]
-target = [true, true, false]
 metadata/_custom_type_script = "uid://bsgae8faaj7p8"
