@@ -99,3 +99,10 @@ func _on_move_button_4_pressed() -> void:
 #	if GameRunner.target_selection_mode:
 #		pass
 #	GameRunner.end_turn()
+
+func _on_dash_button_pressed() -> void:
+	return
+
+func _on_pass_button_pressed() -> void:
+	GameRunner.end_turn()
+	return

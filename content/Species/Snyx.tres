@@ -5,13 +5,13 @@
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_588rr"]
 [ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="4_h840l"]
 [ext_resource type="Resource" uid="uid://cmlpu74u3ijln" path="res://content/Moves/Underhanded/ambush.tres" id="5_plj4f"]
-[ext_resource type="Resource" uid="uid://bjqy5hhk7imvf" path="res://content/Moves/Primal/spring.tres" id="6_q85h1"]
 [ext_resource type="Resource" uid="uid://28fupw1r0o3r" path="res://content/Moves/Weather/snow_cover.tres" id="7_plj4f"]
+[ext_resource type="Resource" uid="uid://btwb1j6n6kqt1" path="res://content/Moves/Weather/avalanche.tres" id="7_q85h1"]
 
 [resource]
 script = ExtResource("2_588rr")
 name = "Snyx"
-starter_moves = Array[ExtResource("1_3ue02")]([ExtResource("4_h840l"), ExtResource("5_plj4f"), ExtResource("6_q85h1"), ExtResource("7_plj4f")])
+starter_moves = Array[ExtResource("1_3ue02")]([ExtResource("4_h840l"), ExtResource("5_plj4f"), ExtResource("7_plj4f"), ExtResource("7_q85h1")])
 base_max_hp = 45
 base_defense = 10
 base_speed = 25

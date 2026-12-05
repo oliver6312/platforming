@@ -4,10 +4,12 @@ var player_in_door_zone = false
 var shows_mons: bool = true
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 
-@onready var v_box_container_left: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/LeftPanel/VBoxContainer
+@onready var v_box_container_left: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/LeftPanel/ScrollContainer/VBoxContainer
 @onready var v_box_container_middle: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/MiddlePanel/VBoxContainer
 @onready var v_box_container_right: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/RightPanel/VBoxContainer
 @onready var move_switch: Button = $CanvasLayer/Panel/HBoxContainer/LeftPanel/MoveSwitch
+
+
 
 func _ready() -> void:
 	Events.update_home_menu.connect(instantiate_home_monster_buttons)

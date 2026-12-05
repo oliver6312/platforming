@@ -6,6 +6,23 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vh7fg"]
 size = Vector2(24, 48)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iwnad"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_61x1m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_483jn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dw0k0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vipl0"]
+
+[sub_resource type="Theme" id="Theme_wh467"]
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_iwnad")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_61x1m")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_483jn")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_dw0k0")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_vipl0")
+
 [node name="HomeDoor" type="Area2D" unique_id=1938650]
 script = ExtResource("1_iwnad")
 
@@ -18,7 +35,6 @@ position = Vector2(0, -24)
 shape = SubResource("RectangleShape2D_vh7fg")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1712808902]
-visible = false
 
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=415114846]
 anchors_preset = 15
@@ -43,13 +59,19 @@ grow_vertical = 2
 custom_minimum_size = Vector2(420, 712)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/HBoxContainer/LeftPanel" unique_id=186839738]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Panel/HBoxContainer/LeftPanel" unique_id=1819796305]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 39.0
+offset_bottom = -35.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_wh467")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/HBoxContainer/LeftPanel/ScrollContainer" unique_id=186839738]
+layout_mode = 2
 
 [node name="MoveSwitch" type="Button" parent="CanvasLayer/Panel/HBoxContainer/LeftPanel" unique_id=1538593233]
 layout_mode = 1
@@ -65,15 +87,35 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Switch from selecting monsters to moves"
 
+[node name="Label" type="Label" parent="CanvasLayer/Panel/HBoxContainer/LeftPanel" unique_id=1743205437]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 27
+text = "Home Monsters & Moves"
+horizontal_alignment = 1
+
 [node name="MiddlePanel" type="Panel" parent="CanvasLayer/Panel/HBoxContainer" unique_id=261561487]
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel/HBoxContainer/MiddlePanel" unique_id=1094190442]
+layout_mode = 0
+offset_right = 420.0
+offset_bottom = 37.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 27
+text = "Adventure Monsters"
+horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/HBoxContainer/MiddlePanel" unique_id=1270003531]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 35.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -81,11 +123,20 @@ grow_vertical = 2
 custom_minimum_size = Vector2(420, 712)
 layout_mode = 2
 
+[node name="Label" type="Label" parent="CanvasLayer/Panel/HBoxContainer/RightPanel" unique_id=1051301400]
+layout_mode = 0
+offset_right = 420.0
+offset_bottom = 37.0
+theme_override_font_sizes/font_size = 27
+text = "Current Moves"
+horizontal_alignment = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/HBoxContainer/RightPanel" unique_id=897602617]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 39.0
 grow_horizontal = 2
 grow_vertical = 2
 

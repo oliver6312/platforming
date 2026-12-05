@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://bquc6h8kaqktd" path="res://content/Moves/Airborne/to_the_sky!.tres" id="4_4yt4w"]
 [ext_resource type="Resource" uid="uid://pu3h46krxalv" path="res://content/Moves/Weather/wildfire.tres" id="5_4lc2u"]
 [ext_resource type="Resource" uid="uid://btine8uvehjxe" path="res://content/Moves/Fairytale/dragons_breath.tres" id="6_akbpg"]
-[ext_resource type="Resource" uid="uid://dqc5rnc24084e" path="res://content/Moves/Underhanded/pyromaniac.tres" id="7_akbpg"]
+[ext_resource type="Resource" uid="uid://c48xxmpnnmjmp" path="res://content/Moves/Basic/fire_blast.tres" id="7_akbpg"]
 
 [resource]
 script = ExtResource("3_rbb0w")

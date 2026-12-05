@@ -54,8 +54,7 @@ func start_turn():
 	available_targets.clear()
 	
 	target_selection_mode = false
-	if !battle_state.active_monster.current_hp == 0:
-		MonsterController.on_turn_begun(battle_state.active_monster)
+
 	MonsterController.check_defeated_monster()
 
 	battle_state.round_size = battle_state.all_battle_monsters.size()
@@ -64,7 +63,10 @@ func start_turn():
 		end_round()
 
 	battle_state.active_monster = battle_state.all_battle_monsters[battle_state.turn_index]
-
+	if !battle_state.active_monster.current_hp == 0:
+		MonsterController.on_turn_begun(battle_state.active_monster)
+	if battle_state.active_monster.current_hp == 0:
+		end_turn()
 
 	Events.update_all_monsters.emit()
 	if check_game_end():

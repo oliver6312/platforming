@@ -150,6 +150,21 @@ text = "Monster Information"
 [node name="RightButtonOptions" type="VBoxContainer" parent="BattleRenderer/BattlePanel/HBoxContainer" unique_id=269271188]
 layout_mode = 2
 
+[node name="HBoxContainer" type="HBoxContainer" parent="BattleRenderer/BattlePanel/HBoxContainer/RightButtonOptions" unique_id=790327797]
+layout_mode = 2
+
+[node name="DashButton" type="Button" parent="BattleRenderer/BattlePanel/HBoxContainer/RightButtonOptions/HBoxContainer" unique_id=1598646581]
+custom_minimum_size = Vector2(97, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "Dash"
+
+[node name="PassButton" type="Button" parent="BattleRenderer/BattlePanel/HBoxContainer/RightButtonOptions/HBoxContainer" unique_id=1410317212]
+custom_minimum_size = Vector2(97, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "Pass"
+
 [node name="LogButton" type="Button" parent="BattleRenderer/BattlePanel/HBoxContainer/RightButtonOptions" unique_id=716612721]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -161,10 +176,6 @@ custom_minimum_size = Vector2(101, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 27
 text = "Leave"
-
-[node name="Button3" type="Button" parent="BattleRenderer/BattlePanel/HBoxContainer/RightButtonOptions" unique_id=1598646581]
-custom_minimum_size = Vector2(97, 0)
-layout_mode = 2
 
 [node name="PlayerMonsterContainer" type="HBoxContainer" parent="BattleRenderer" unique_id=999260966]
 layout_mode = 0
@@ -241,6 +252,8 @@ text = "Continue"
 [connection signal="pressed" from="BattleRenderer/BattlePanel/HBoxContainer/MoveButtonOptions/MoveButton2" to="BattleRenderer/BattlePanel" method="_on_move_button_2_pressed"]
 [connection signal="pressed" from="BattleRenderer/BattlePanel/HBoxContainer/MoveButtonOptions/MoveButton3" to="BattleRenderer/BattlePanel" method="_on_move_button_3_pressed"]
 [connection signal="pressed" from="BattleRenderer/BattlePanel/HBoxContainer/MoveButtonOptions/MoveButton4" to="BattleRenderer/BattlePanel" method="_on_move_button_4_pressed"]
+[connection signal="pressed" from="BattleRenderer/BattlePanel/HBoxContainer/RightButtonOptions/HBoxContainer/DashButton" to="BattleRenderer/BattlePanel" method="_on_dash_button_pressed"]
+[connection signal="pressed" from="BattleRenderer/BattlePanel/HBoxContainer/RightButtonOptions/HBoxContainer/PassButton" to="BattleRenderer/BattlePanel" method="_on_pass_button_pressed"]
 [connection signal="pressed" from="BattleRenderer/BattlePanel/HBoxContainer/RightButtonOptions/LogButton" to="BattleRenderer/BattlePanel" method="_on_log_button_pressed"]
 [connection signal="pressed" from="BattleRenderer/BattlePanel/HBoxContainer/RightButtonOptions/LeaveButton" to="BattleRenderer/BattlePanel" method="_on_leave_button_pressed"]
 [connection signal="pressed" from="BattleRenderer/GameOverPanel/Button" to="BattleRenderer/GameOverPanel" method="_on_button_pressed"]

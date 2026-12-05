@@ -111,7 +111,7 @@ func get_amount(doer: Monster, target: Monster, source: Object, battle_state: Ba
 	var defense: float = float(target.defense)
 	var stat_diff_coefficient = ((doer.range_damage * 2 + base_damage) * (2/3.0)) * (1 - (defense / (defense + 20)))
 	if melee:
-		stat_diff_coefficient = ((doer.range_damage *2 + base_damage) * (2/3.0)) * (1 - (defense / (defense + 20)))
+		stat_diff_coefficient = ((doer.melee_damage *2 + base_damage) * (2/3.0)) * (1 - (defense / (defense + 20)))
 	if ignore_stats:
 		stat_diff_coefficient = base_damage
 

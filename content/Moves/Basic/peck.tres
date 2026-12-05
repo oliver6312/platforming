@@ -6,24 +6,17 @@
 
 [sub_resource type="Resource" id="Resource_elp0p"]
 script = ExtResource("3_wvgpy")
-base_damage = 5
 metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
 
 [sub_resource type="Resource" id="Resource_yyqb0"]
 script = ExtResource("3_wvgpy")
-base_damage = 5
-metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
-
-[sub_resource type="Resource" id="Resource_lskg5"]
-script = ExtResource("3_wvgpy")
-base_damage = 5
 metadata/_custom_type_script = "uid://byrxcxi8a7u4b"
 
 [resource]
 script = ExtResource("1_50x4v")
 name = "Peck"
 melee = true
-use_effects = Array[ExtResource("2_dkuk5")]([SubResource("Resource_elp0p"), SubResource("Resource_yyqb0"), SubResource("Resource_lskg5")])
+use_effects = Array[ExtResource("2_dkuk5")]([SubResource("Resource_elp0p"), SubResource("Resource_yyqb0")])
 rank = [true, true, false]
 target = [true, true, false]
 metadata/_custom_type_script = "uid://bsgae8faaj7p8"
