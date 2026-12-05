@@ -8,8 +8,8 @@ var shows_mons: bool = true
 @onready var v_box_container_middle: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/MiddlePanel/VBoxContainer
 @onready var v_box_container_right: VBoxContainer = $CanvasLayer/Panel/HBoxContainer/RightPanel/VBoxContainer
 @onready var move_switch: Button = $CanvasLayer/Panel/HBoxContainer/LeftPanel/MoveSwitch
-
-
+@onready var label_move_info: RichTextLabel = $CanvasLayer/Panel/HBoxContainer/RightPanel/LabelMoveInfo
+@export var move_info: RichTextLabel
 
 func _ready() -> void:
 	Events.update_home_menu.connect(instantiate_home_monster_buttons)
@@ -90,7 +90,13 @@ func instantiate_adventure_monster_moves_buttons(monster: Monster):
 		print(monster.moves[n])
 		print(monster.moves[n].name)
 		button.pressed.connect(func(): Events.request_swap_adventure_move.emit(monster.moves[n]))
+		button.pressed.connect(func(): handle_chosen_move_ui(monster.moves[n]))
 		n += 1
+
+func handle_chosen_move_ui(chose_move: Move):
+	move_info.text = chose_move.dump_state()
+	print(chose_move)
+	print(chose_move.dump_state())
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
@@ -106,6 +112,7 @@ func _on_body_exited(body: Node2D) -> void:
 		GameManager.swap_eligible_adventure_move = null
 		GameManager.swap_eligible_home_monster = null
 		GameManager.swap_eligible_home_move = null
+		move_info.clear()
 		canvas_layer.hide()
 
 func _on_move_switch_pressed() -> void:

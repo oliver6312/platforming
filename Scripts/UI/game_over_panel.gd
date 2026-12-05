@@ -16,5 +16,4 @@ func handle_game_over(win: bool, escape: bool):
 	self.show()
 
 func _on_button_pressed() -> void:
-	SaveManager.save_game()
 	GameManager.handle_end_battle()

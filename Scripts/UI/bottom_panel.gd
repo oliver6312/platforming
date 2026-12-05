@@ -18,7 +18,7 @@ func _ready() -> void:
 	return
 
 func _on_leave_button_pressed() -> void:
-	Events.request_quit.emit()
+	GameManager.handle_end_battle()
 
 func _on_log_button_pressed() -> void:
 	Events.request_log.emit()
