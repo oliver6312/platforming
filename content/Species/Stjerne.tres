@@ -5,13 +5,19 @@
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="2_ffp08"]
 [ext_resource type="Resource" uid="uid://c48xxmpnnmjmp" path="res://content/Moves/Basic/fire_blast.tres" id="4_1gsp5"]
 [ext_resource type="Resource" uid="uid://dnbr5o2rr0hi5" path="res://content/Moves/Cosmic/starfall.tres" id="4_g53p0"]
+[ext_resource type="Resource" uid="uid://xueu3fby0jq6" path="res://content/Moves/Basic/snipe.tres" id="4_xkoy2"]
 [ext_resource type="Resource" uid="uid://d4fbtq27vmo3j" path="res://content/Moves/Cosmic/sunshine.tres" id="5_1gsp5"]
+[ext_resource type="Resource" uid="uid://buityswyiq2qt" path="res://content/Moves/Cosmic/moon_sear.tres" id="5_22f4x"]
 [ext_resource type="Resource" uid="uid://fvlnul8jc6pv" path="res://content/Moves/Tunneled/tunnel.tres" id="6_qo1ot"]
+[ext_resource type="Resource" uid="uid://du6414rxjact4" path="res://content/Moves/Cosmic/vacuum_orb.tres" id="8_iuy5x"]
+[ext_resource type="Resource" uid="uid://btine8uvehjxe" path="res://content/Moves/Fairytale/dragons_breath.tres" id="9_clkbd"]
+[ext_resource type="Resource" uid="uid://0jgtjrfat7ol" path="res://content/Moves/Weather/lightning_bolt.tres" id="11_7fek6"]
 
 [resource]
 script = ExtResource("1_j7htt")
 name = "Stjerne"
 starter_moves = Array[ExtResource("2_ffp08")]([ExtResource("4_1gsp5"), ExtResource("6_qo1ot"), ExtResource("5_1gsp5"), ExtResource("4_g53p0")])
+move_pool = Array[ExtResource("2_ffp08")]([ExtResource("4_1gsp5"), ExtResource("4_xkoy2"), ExtResource("5_22f4x"), ExtResource("4_g53p0"), ExtResource("5_1gsp5"), ExtResource("8_iuy5x"), ExtResource("9_clkbd"), ExtResource("6_qo1ot"), ExtResource("11_7fek6")])
 base_max_hp = 48
 base_defense = 30
 base_speed = 1

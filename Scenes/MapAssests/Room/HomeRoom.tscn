@@ -7,6 +7,21 @@
 [ext_resource type="PackedScene" uid="uid://ryfl5s6fey42" path="res://Scenes/MapAssests/Mound/DirtClump1.tscn" id="4_j41vx"]
 [ext_resource type="Script" uid="uid://drwy78x53kv41" path="res://Scripts/Map/spawn_area.gd" id="5_k0vwj"]
 [ext_resource type="PackedScene" uid="uid://cwyd14blcsdnl" path="res://Scenes/MapAssests/Areas/EncounterArea.tscn" id="7_hs43b"]
+[ext_resource type="PackedScene" uid="uid://byxugs4xwyk0l" path="res://Scenes/MapAssests/Areas/MoveCrystal.tscn" id="8_l2tsc"]
+[ext_resource type="Resource" uid="uid://bnpm8f5r267qg" path="res://content/Moves/Knight/battle_stance.tres" id="9_r7jpi"]
+[ext_resource type="Resource" uid="uid://dht6luoure6c7" path="res://content/Moves/Knight/en_garde.tres" id="10_wltfj"]
+[ext_resource type="Resource" uid="uid://cu5ny5va2dlbi" path="res://content/Moves/Knight/forge_steel.tres" id="11_ivyvb"]
+[ext_resource type="Resource" uid="uid://bp7bpk3a8nhjl" path="res://content/Moves/Knight/iron_will.tres" id="12_2yxk0"]
+[ext_resource type="Resource" uid="uid://cm0jb5e7usxw5" path="res://content/Moves/Knight/royal_blessing.tres" id="13_0h0or"]
+[ext_resource type="Resource" uid="uid://co0ewgnr8bchv" path="res://content/Moves/Polluted/acid_rain.tres" id="14_wqlg8"]
+[ext_resource type="Resource" uid="uid://cfqqoqgftci3f" path="res://content/Moves/Polluted/escape_cloud.tres" id="15_dwgs6"]
+[ext_resource type="Resource" uid="uid://drb8olmgttt6h" path="res://content/Moves/Polluted/toxic_gas.tres" id="16_kbvv7"]
+[ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="17_7wudr"]
+[ext_resource type="Resource" uid="uid://b3mjvpswodd2y" path="res://content/Moves/Primal/mud_wrestle.tres" id="18_cio5l"]
+[ext_resource type="Resource" uid="uid://dlgronyfghu2h" path="res://content/Moves/Primal/shock_charge.tres" id="19_myvtc"]
+[ext_resource type="Resource" uid="uid://bjqy5hhk7imvf" path="res://content/Moves/Primal/spring.tres" id="20_4drlo"]
+[ext_resource type="Resource" uid="uid://nuwwo6sxrfn8" path="res://content/Moves/Primal/terror_roar.tres" id="21_awmn6"]
+[ext_resource type="Resource" uid="uid://bh3a762htvn8s" path="res://content/Moves/Shamanic/spirit_nuture.tres" id="22_2y718"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a86t6"]
 texture = ExtResource("1_5t7os")
@@ -474,3 +489,19 @@ position = Vector2(-1585, 540)
 
 [node name="EncounterArea6" parent="." unique_id=557678366 instance=ExtResource("7_hs43b")]
 position = Vector2(-1529, 540)
+
+[node name="MoveCrystalKnight" parent="." unique_id=729199269 instance=ExtResource("8_l2tsc")]
+position = Vector2(-1497, 540)
+unlocks = Array[Resource]([ExtResource("9_r7jpi"), ExtResource("10_wltfj"), ExtResource("11_ivyvb"), ExtResource("12_2yxk0"), ExtResource("13_0h0or")])
+
+[node name="MoveCrystalPolluted" parent="." unique_id=472109721 instance=ExtResource("8_l2tsc")]
+position = Vector2(-767, -68)
+unlocks = Array[Resource]([ExtResource("14_wqlg8"), ExtResource("15_dwgs6"), ExtResource("16_kbvv7")])
+
+[node name="MoveCrystalPrimal" parent="." unique_id=1988962084 instance=ExtResource("8_l2tsc")]
+position = Vector2(-1532, -292)
+unlocks = Array[Resource]([ExtResource("17_7wudr"), ExtResource("18_cio5l"), ExtResource("19_myvtc"), ExtResource("20_4drlo"), ExtResource("21_awmn6")])
+
+[node name="MoveCrystalShamanic" parent="." unique_id=39201657 instance=ExtResource("8_l2tsc")]
+position = Vector2(-1697, 476)
+unlocks = Array[Resource]([ExtResource("22_2y718")])

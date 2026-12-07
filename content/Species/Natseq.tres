@@ -3,15 +3,21 @@
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="1_idj41"]
 [ext_resource type="Texture2D" uid="uid://dokdowqhcwkp7" path="res://Sprites/Monster/6.png" id="1_tqd3m"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="2_tqd3m"]
+[ext_resource type="Resource" uid="uid://bsc0nsf233egr" path="res://content/Moves/Aquatic/synchronized_swimming.tres" id="4_c1uvu"]
 [ext_resource type="Resource" uid="uid://baghojk0d5ia1" path="res://content/Moves/Aquatic/dive.tres" id="5_go6tc"]
 [ext_resource type="Resource" uid="uid://eqm84w0xot2d" path="res://content/Moves/Aquatic/whirlpool.tres" id="6_tmay7"]
+[ext_resource type="Resource" uid="uid://cp6htlvw42hgh" path="res://content/Moves/Basic/dash.tres" id="7_dr2pi"]
 [ext_resource type="Resource" uid="uid://bqi6h3mh41jpm" path="res://content/Moves/Aquatic/wave.tres" id="7_jee25"]
 [ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="7_p21yh"]
+[ext_resource type="Resource" uid="uid://d4jkctmtl23yw" path="res://content/Moves/Basic/crush.tres" id="8_ingu5"]
+[ext_resource type="Resource" uid="uid://bjqy5hhk7imvf" path="res://content/Moves/Primal/spring.tres" id="10_agvei"]
+[ext_resource type="Resource" uid="uid://cytqr8i8i8csf" path="res://content/Moves/Social/dance.tres" id="11_i54ts"]
 
 [resource]
 script = ExtResource("1_idj41")
 name = "Natseq"
 starter_moves = Array[ExtResource("2_tqd3m")]([ExtResource("7_p21yh"), ExtResource("5_go6tc"), ExtResource("6_tmay7"), ExtResource("7_jee25")])
+move_pool = Array[ExtResource("2_tqd3m")]([ExtResource("5_go6tc"), ExtResource("4_c1uvu"), ExtResource("7_jee25"), ExtResource("6_tmay7"), ExtResource("7_dr2pi"), ExtResource("8_ingu5"), ExtResource("7_p21yh"), ExtResource("10_agvei"), ExtResource("11_i54ts")])
 base_speed = 30
 base_range_damage = 10
 element_one = 6

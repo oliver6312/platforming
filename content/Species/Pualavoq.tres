@@ -3,15 +3,26 @@
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="1_iw04t"]
 [ext_resource type="Texture2D" uid="uid://bjfpklylhcins" path="res://Sprites/Monster/5.png" id="1_xbaxb"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="2_xbaxb"]
+[ext_resource type="Resource" uid="uid://baghojk0d5ia1" path="res://content/Moves/Aquatic/dive.tres" id="3_8q26s"]
+[ext_resource type="Resource" uid="uid://bsc0nsf233egr" path="res://content/Moves/Aquatic/synchronized_swimming.tres" id="4_2a6kn"]
 [ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="4_kffx8"]
+[ext_resource type="Resource" uid="uid://bqi6h3mh41jpm" path="res://content/Moves/Aquatic/wave.tres" id="5_bh2wb"]
+[ext_resource type="Resource" uid="uid://eqm84w0xot2d" path="res://content/Moves/Aquatic/whirlpool.tres" id="6_1xvvs"]
 [ext_resource type="Resource" uid="uid://cytqr8i8i8csf" path="res://content/Moves/Social/dance.tres" id="6_5uqsr"]
+[ext_resource type="Resource" uid="uid://cp6htlvw42hgh" path="res://content/Moves/Basic/dash.tres" id="7_opj0r"]
 [ext_resource type="Resource" uid="uid://xueu3fby0jq6" path="res://content/Moves/Basic/snipe.tres" id="7_pxa4f"]
 [ext_resource type="Resource" uid="uid://m8nqjmf6em40" path="res://content/Moves/Weather/hurricane.tres" id="7_rq8yo"]
+[ext_resource type="Resource" uid="uid://bhl7pl0hq3fcr" path="res://content/Moves/Basic/peck.tres" id="8_kgr1y"]
+[ext_resource type="Resource" uid="uid://bmgh2hoa50nw4" path="res://content/Moves/Basic/taunt.tres" id="9_6jnj4"]
+[ext_resource type="Resource" uid="uid://btwb1j6n6kqt1" path="res://content/Moves/Weather/avalanche.tres" id="12_xyjcc"]
+[ext_resource type="Resource" uid="uid://dlh45nqmabeur" path="res://content/Moves/Weather/blizzard.tres" id="13_hc666"]
+[ext_resource type="Resource" uid="uid://ccosmkapn3kab" path="res://content/Moves/Weather/gust_of_wind.tres" id="15_imiry"]
 
 [resource]
 script = ExtResource("1_iw04t")
 name = "Pualavoq"
-starter_moves = Array[ExtResource("2_xbaxb")]([ExtResource("4_kffx8"), ExtResource("6_5uqsr"), ExtResource("7_rq8yo"), ExtResource("7_pxa4f")])
+starter_moves = Array[ExtResource("2_xbaxb")]([ExtResource("4_kffx8"), ExtResource("6_5uqsr"), ExtResource("7_pxa4f"), ExtResource("9_6jnj4")])
+move_pool = Array[ExtResource("2_xbaxb")]([ExtResource("3_8q26s"), ExtResource("4_2a6kn"), ExtResource("5_bh2wb"), ExtResource("6_1xvvs"), ExtResource("7_opj0r"), ExtResource("8_kgr1y"), ExtResource("9_6jnj4"), ExtResource("7_pxa4f"), ExtResource("4_kffx8"), ExtResource("12_xyjcc"), ExtResource("13_hc666"), ExtResource("7_rq8yo"), ExtResource("15_imiry")])
 base_defense = 15
 base_speed = 25
 base_melee_damage = 15

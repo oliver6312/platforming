@@ -3,15 +3,24 @@
 [ext_resource type="Texture2D" uid="uid://cpp22glh8tku5" path="res://Sprites/Monster/32.png" id="1_ncx0i"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_wt8g7"]
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_ncx0i"]
+[ext_resource type="Resource" uid="uid://cp6htlvw42hgh" path="res://content/Moves/Basic/dash.tres" id="4_fa4vs"]
 [ext_resource type="Resource" uid="uid://d4jkctmtl23yw" path="res://content/Moves/Basic/crush.tres" id="4_u6jkh"]
 [ext_resource type="Resource" uid="uid://bp7bpk3a8nhjl" path="res://content/Moves/Knight/iron_will.tres" id="5_3hrtk"]
+[ext_resource type="Resource" uid="uid://60114rn6o47l" path="res://content/Moves/Basic/poison_spit.tres" id="5_33puj"]
 [ext_resource type="Resource" uid="uid://caufi74lj2cwx" path="res://content/Moves/Basic/swipe.tres" id="5_57b2f"]
 [ext_resource type="Resource" uid="uid://bmgh2hoa50nw4" path="res://content/Moves/Basic/taunt.tres" id="6_o23nd"]
+[ext_resource type="Resource" uid="uid://7webqj0auulo" path="res://content/Moves/Basic/scare.tres" id="6_xoi1n"]
+[ext_resource type="Resource" uid="uid://bnpm8f5r267qg" path="res://content/Moves/Knight/battle_stance.tres" id="9_0ls3g"]
+[ext_resource type="Resource" uid="uid://b3mjvpswodd2y" path="res://content/Moves/Primal/mud_wrestle.tres" id="11_gqnto"]
+[ext_resource type="Resource" uid="uid://cgenijyfskm6q" path="res://content/Moves/Primal/frost_bite.tres" id="12_xp518"]
+[ext_resource type="Resource" uid="uid://nuwwo6sxrfn8" path="res://content/Moves/Primal/terror_roar.tres" id="13_qpem4"]
+[ext_resource type="Resource" uid="uid://dj67gllokvqhn" path="res://content/Moves/Tunneled/absorb_dirt.tres" id="14_ki2l3"]
 
 [resource]
 script = ExtResource("2_ncx0i")
 name = "Mulderine"
 starter_moves = Array[ExtResource("1_wt8g7")]([ExtResource("4_u6jkh"), ExtResource("5_57b2f"), ExtResource("6_o23nd"), ExtResource("5_3hrtk")])
+move_pool = Array[ExtResource("1_wt8g7")]([ExtResource("4_u6jkh"), ExtResource("4_fa4vs"), ExtResource("5_33puj"), ExtResource("6_xoi1n"), ExtResource("5_57b2f"), ExtResource("6_o23nd"), ExtResource("9_0ls3g"), ExtResource("5_3hrtk"), ExtResource("11_gqnto"), ExtResource("12_xp518"), ExtResource("13_qpem4"), ExtResource("14_ki2l3")])
 base_defense = 36
 base_speed = 2
 base_melee_damage = 22

@@ -3,15 +3,24 @@
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_gtw6q"]
 [ext_resource type="Texture2D" uid="uid://cuspmsjveuxmh" path="res://Sprites/Monster/30.png" id="1_ul8lj"]
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_ul8lj"]
+[ext_resource type="Resource" uid="uid://cp6htlvw42hgh" path="res://content/Moves/Basic/dash.tres" id="3_5pc47"]
 [ext_resource type="Resource" uid="uid://bjqy5hhk7imvf" path="res://content/Moves/Primal/spring.tres" id="3_hh36b"]
+[ext_resource type="Resource" uid="uid://7webqj0auulo" path="res://content/Moves/Basic/scare.tres" id="4_ewlmy"]
 [ext_resource type="Resource" uid="uid://cmlpu74u3ijln" path="res://content/Moves/Underhanded/ambush.tres" id="4_r3vyy"]
 [ext_resource type="Resource" uid="uid://fvlnul8jc6pv" path="res://content/Moves/Tunneled/tunnel.tres" id="5_0d83x"]
+[ext_resource type="Resource" uid="uid://xueu3fby0jq6" path="res://content/Moves/Basic/snipe.tres" id="5_f5fcy"]
 [ext_resource type="Resource" uid="uid://drb8olmgttt6h" path="res://content/Moves/Polluted/toxic_gas.tres" id="6_hf0yt"]
+[ext_resource type="Resource" uid="uid://buityswyiq2qt" path="res://content/Moves/Cosmic/moon_sear.tres" id="6_w1f6l"]
+[ext_resource type="Resource" uid="uid://cfqqoqgftci3f" path="res://content/Moves/Polluted/escape_cloud.tres" id="8_6mnjf"]
+[ext_resource type="Resource" uid="uid://dlgronyfghu2h" path="res://content/Moves/Primal/shock_charge.tres" id="10_shfjd"]
+[ext_resource type="Resource" uid="uid://b5au03cvnkwks" path="res://content/Moves/Tunneled/cave_in.tres" id="12_dunkt"]
+[ext_resource type="Resource" uid="uid://buypcnqmy3cbu" path="res://content/Moves/Underhanded/shadow_tendril.tres" id="14_hn42y"]
 
 [resource]
 script = ExtResource("2_ul8lj")
 name = "Stirit"
 starter_moves = Array[ExtResource("1_gtw6q")]([ExtResource("3_hh36b"), ExtResource("4_r3vyy"), ExtResource("5_0d83x"), ExtResource("6_hf0yt")])
+move_pool = Array[ExtResource("1_gtw6q")]([ExtResource("3_5pc47"), ExtResource("4_ewlmy"), ExtResource("5_f5fcy"), ExtResource("6_w1f6l"), ExtResource("6_hf0yt"), ExtResource("8_6mnjf"), ExtResource("3_hh36b"), ExtResource("10_shfjd"), ExtResource("5_0d83x"), ExtResource("12_dunkt"), ExtResource("4_r3vyy"), ExtResource("14_hn42y")])
 base_max_hp = 30
 base_defense = 30
 base_speed = 25

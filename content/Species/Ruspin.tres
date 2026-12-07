@@ -3,15 +3,20 @@
 [ext_resource type="Texture2D" uid="uid://bmabxtukom7an" path="res://Sprites/Monster/7.png" id="1_rnkie"]
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="1_ub4il"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="2_rnkie"]
+[ext_resource type="Resource" uid="uid://cu5ny5va2dlbi" path="res://content/Moves/Knight/forge_steel.tres" id="4_3s0wc"]
 [ext_resource type="Resource" uid="uid://bhl7pl0hq3fcr" path="res://content/Moves/Basic/peck.tres" id="4_e38kp"]
+[ext_resource type="Resource" uid="uid://b3mjvpswodd2y" path="res://content/Moves/Primal/mud_wrestle.tres" id="5_16klx"]
+[ext_resource type="Resource" uid="uid://dj67gllokvqhn" path="res://content/Moves/Tunneled/absorb_dirt.tres" id="6_053l1"]
 [ext_resource type="Resource" uid="uid://dhejfxlg1po1m" path="res://content/Moves/Underhanded/rusty_skewer.tres" id="6_e38kp"]
 [ext_resource type="Resource" uid="uid://fvlnul8jc6pv" path="res://content/Moves/Tunneled/tunnel.tres" id="7_3eiin"]
 [ext_resource type="Resource" uid="uid://cmlpu74u3ijln" path="res://content/Moves/Underhanded/ambush.tres" id="7_ymoo6"]
+[ext_resource type="Resource" uid="uid://bqi6h3mh41jpm" path="res://content/Moves/Aquatic/wave.tres" id="10_2hh0d"]
 
 [resource]
 script = ExtResource("1_ub4il")
 name = "Ruspin"
 starter_moves = Array[ExtResource("2_rnkie")]([ExtResource("4_e38kp"), ExtResource("6_e38kp"), ExtResource("7_3eiin"), ExtResource("7_ymoo6")])
+move_pool = Array[ExtResource("2_rnkie")]([ExtResource("4_e38kp"), ExtResource("4_3s0wc"), ExtResource("5_16klx"), ExtResource("6_053l1"), ExtResource("7_3eiin"), ExtResource("7_ymoo6"), ExtResource("6_e38kp"), ExtResource("10_2hh0d")])
 base_max_hp = 35
 base_defense = 25
 base_speed = 15

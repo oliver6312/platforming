@@ -3,15 +3,22 @@
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_g0vga"]
 [ext_resource type="Texture2D" uid="uid://dgp7uyndhy5y" path="res://Sprites/Monster/25.png" id="1_jysl7"]
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_jysl7"]
+[ext_resource type="Resource" uid="uid://cp6htlvw42hgh" path="res://content/Moves/Basic/dash.tres" id="4_hccxy"]
 [ext_resource type="Resource" uid="uid://ccosmkapn3kab" path="res://content/Moves/Weather/gust_of_wind.tres" id="5_b4luv"]
 [ext_resource type="Resource" uid="uid://bquc6h8kaqktd" path="res://content/Moves/Airborne/to_the_sky!.tres" id="5_nhkol"]
 [ext_resource type="Resource" uid="uid://bhl7pl0hq3fcr" path="res://content/Moves/Basic/peck.tres" id="6_t2d7m"]
+[ext_resource type="Resource" uid="uid://buityswyiq2qt" path="res://content/Moves/Cosmic/moon_sear.tres" id="7_opfhc"]
 [ext_resource type="Resource" uid="uid://xueu3fby0jq6" path="res://content/Moves/Basic/snipe.tres" id="7_vftp3"]
+[ext_resource type="Resource" uid="uid://dnbr5o2rr0hi5" path="res://content/Moves/Cosmic/starfall.tres" id="8_wtbfj"]
+[ext_resource type="Resource" uid="uid://d4fbtq27vmo3j" path="res://content/Moves/Cosmic/sunshine.tres" id="9_kbob4"]
+[ext_resource type="Resource" uid="uid://du6414rxjact4" path="res://content/Moves/Cosmic/vacuum_orb.tres" id="10_uakcn"]
+[ext_resource type="Resource" uid="uid://m8nqjmf6em40" path="res://content/Moves/Weather/hurricane.tres" id="12_cq6tk"]
 
 [resource]
 script = ExtResource("2_jysl7")
 name = "Moonpie"
 starter_moves = Array[ExtResource("1_g0vga")]([ExtResource("5_nhkol"), ExtResource("5_b4luv"), ExtResource("6_t2d7m"), ExtResource("7_vftp3")])
+move_pool = Array[ExtResource("1_g0vga")]([ExtResource("5_nhkol"), ExtResource("4_hccxy"), ExtResource("6_t2d7m"), ExtResource("7_vftp3"), ExtResource("7_opfhc"), ExtResource("8_wtbfj"), ExtResource("9_kbob4"), ExtResource("10_uakcn"), ExtResource("5_b4luv"), ExtResource("12_cq6tk")])
 base_max_hp = 30
 base_defense = 10
 base_speed = 30

@@ -3,15 +3,21 @@
 [ext_resource type="Texture2D" uid="uid://b7juh7ad0dl8a" path="res://Sprites/Monster/1m.png" id="1_k1r2w"]
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="1_w648n"]
 [ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="2_k1r2w"]
+[ext_resource type="Resource" uid="uid://cp6htlvw42hgh" path="res://content/Moves/Basic/dash.tres" id="3_prikg"]
 [ext_resource type="Resource" uid="uid://6belebyn7egn" path="res://content/Moves/Weather/healing_rain.tres" id="4_y7sqc"]
 [ext_resource type="Resource" uid="uid://caufi74lj2cwx" path="res://content/Moves/Basic/swipe.tres" id="5_syymu"]
 [ext_resource type="Resource" uid="uid://bmgh2hoa50nw4" path="res://content/Moves/Basic/taunt.tres" id="6_c47c6"]
+[ext_resource type="Resource" uid="uid://d4fbtq27vmo3j" path="res://content/Moves/Cosmic/sunshine.tres" id="6_m6ptf"]
+[ext_resource type="Resource" uid="uid://bnpm8f5r267qg" path="res://content/Moves/Knight/battle_stance.tres" id="7_oynhe"]
 [ext_resource type="Resource" uid="uid://cm0jb5e7usxw5" path="res://content/Moves/Knight/royal_blessing.tres" id="7_syymu"]
+[ext_resource type="Resource" uid="uid://dht6luoure6c7" path="res://content/Moves/Knight/en_garde.tres" id="8_yyepb"]
+[ext_resource type="Resource" uid="uid://cu5ny5va2dlbi" path="res://content/Moves/Knight/forge_steel.tres" id="9_nfool"]
 
 [resource]
 script = ExtResource("1_w648n")
 name = "Regens Florae"
 starter_moves = Array[ExtResource("2_k1r2w")]([ExtResource("7_syymu"), ExtResource("5_syymu"), ExtResource("6_c47c6"), ExtResource("4_y7sqc")])
+move_pool = Array[ExtResource("2_k1r2w")]([ExtResource("3_prikg"), ExtResource("5_syymu"), ExtResource("6_c47c6"), ExtResource("6_m6ptf"), ExtResource("7_oynhe"), ExtResource("8_yyepb"), ExtResource("9_nfool"), ExtResource("7_syymu"), ExtResource("4_y7sqc")])
 base_max_hp = 35
 base_defense = 15
 base_speed = 30

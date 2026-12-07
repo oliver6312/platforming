@@ -5,13 +5,20 @@
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="3_rbb0w"]
 [ext_resource type="Resource" uid="uid://bquc6h8kaqktd" path="res://content/Moves/Airborne/to_the_sky!.tres" id="4_4yt4w"]
 [ext_resource type="Resource" uid="uid://pu3h46krxalv" path="res://content/Moves/Weather/wildfire.tres" id="5_4lc2u"]
+[ext_resource type="Resource" uid="uid://bhl7pl0hq3fcr" path="res://content/Moves/Basic/peck.tres" id="5_mo3ps"]
 [ext_resource type="Resource" uid="uid://btine8uvehjxe" path="res://content/Moves/Fairytale/dragons_breath.tres" id="6_akbpg"]
+[ext_resource type="Resource" uid="uid://xueu3fby0jq6" path="res://content/Moves/Basic/snipe.tres" id="6_wtcik"]
 [ext_resource type="Resource" uid="uid://c48xxmpnnmjmp" path="res://content/Moves/Basic/fire_blast.tres" id="7_akbpg"]
+[ext_resource type="Resource" uid="uid://dnbr5o2rr0hi5" path="res://content/Moves/Cosmic/starfall.tres" id="7_jg5n2"]
+[ext_resource type="Resource" uid="uid://buityswyiq2qt" path="res://content/Moves/Cosmic/moon_sear.tres" id="8_ncdqu"]
+[ext_resource type="Resource" uid="uid://d4fbtq27vmo3j" path="res://content/Moves/Cosmic/sunshine.tres" id="9_yt5cx"]
+[ext_resource type="Resource" uid="uid://dqc5rnc24084e" path="res://content/Moves/Underhanded/pyromaniac.tres" id="11_7u0vm"]
 
 [resource]
 script = ExtResource("3_rbb0w")
 name = "Spork"
 starter_moves = Array[ExtResource("2_4yt4w")]([ExtResource("4_4yt4w"), ExtResource("5_4lc2u"), ExtResource("6_akbpg"), ExtResource("7_akbpg")])
+move_pool = Array[ExtResource("2_4yt4w")]([ExtResource("4_4yt4w"), ExtResource("7_akbpg"), ExtResource("5_mo3ps"), ExtResource("6_wtcik"), ExtResource("7_jg5n2"), ExtResource("8_ncdqu"), ExtResource("9_yt5cx"), ExtResource("6_akbpg"), ExtResource("11_7u0vm"), ExtResource("5_4lc2u")])
 base_max_hp = 25
 base_defense = 15
 base_melee_damage = 30

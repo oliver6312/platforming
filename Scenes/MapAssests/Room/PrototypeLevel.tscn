@@ -15,7 +15,23 @@
 [ext_resource type="PackedScene" uid="uid://cwyd14blcsdnl" path="res://Scenes/MapAssests/Areas/EncounterArea.tscn" id="13_wbe84"]
 [ext_resource type="PackedScene" uid="uid://byxugs4xwyk0l" path="res://Scenes/MapAssests/Areas/MoveCrystal.tscn" id="14_wnkrt"]
 [ext_resource type="Resource" uid="uid://bn45c6l178hmo" path="res://content/Moves/Airborne/night_flight.tres" id="15_2qkrx"]
+[ext_resource type="Resource" uid="uid://d4jkctmtl23yw" path="res://content/Moves/Basic/crush.tres" id="15_kymil"]
+[ext_resource type="Resource" uid="uid://cp6htlvw42hgh" path="res://content/Moves/Basic/dash.tres" id="16_efop1"]
+[ext_resource type="Resource" uid="uid://bquc6h8kaqktd" path="res://content/Moves/Airborne/to_the_sky!.tres" id="16_yl5xe"]
 [ext_resource type="Resource" uid="uid://bqi6h3mh41jpm" path="res://content/Moves/Aquatic/wave.tres" id="16_yyvl1"]
+[ext_resource type="Resource" uid="uid://c48xxmpnnmjmp" path="res://content/Moves/Basic/fire_blast.tres" id="17_pne2h"]
+[ext_resource type="Resource" uid="uid://bhl7pl0hq3fcr" path="res://content/Moves/Basic/peck.tres" id="18_fxiok"]
+[ext_resource type="Resource" uid="uid://eqm84w0xot2d" path="res://content/Moves/Aquatic/whirlpool.tres" id="18_xklhv"]
+[ext_resource type="Resource" uid="uid://buityswyiq2qt" path="res://content/Moves/Cosmic/moon_sear.tres" id="19_3d4tu"]
+[ext_resource type="Resource" uid="uid://60114rn6o47l" path="res://content/Moves/Basic/poison_spit.tres" id="19_aawdh"]
+[ext_resource type="Resource" uid="uid://dnbr5o2rr0hi5" path="res://content/Moves/Cosmic/starfall.tres" id="20_4buwl"]
+[ext_resource type="Resource" uid="uid://7webqj0auulo" path="res://content/Moves/Basic/scare.tres" id="20_f38s8"]
+[ext_resource type="Resource" uid="uid://d4fbtq27vmo3j" path="res://content/Moves/Cosmic/sunshine.tres" id="21_a6b3j"]
+[ext_resource type="Resource" uid="uid://xueu3fby0jq6" path="res://content/Moves/Basic/snipe.tres" id="21_xo3uh"]
+[ext_resource type="Resource" uid="uid://du6414rxjact4" path="res://content/Moves/Cosmic/vacuum_orb.tres" id="22_agrjo"]
+[ext_resource type="Resource" uid="uid://caufi74lj2cwx" path="res://content/Moves/Basic/swipe.tres" id="22_bgrba"]
+[ext_resource type="Resource" uid="uid://bmgh2hoa50nw4" path="res://content/Moves/Basic/taunt.tres" id="23_s7hdw"]
+[ext_resource type="Resource" uid="uid://btine8uvehjxe" path="res://content/Moves/Fairytale/dragons_breath.tres" id="23_vaf1s"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7v14k"]
 texture = ExtResource("1_m2ert")
@@ -592,6 +608,22 @@ position = Vector2(-1018, -283)
 [node name="EncounterArea4" parent="." unique_id=1970777090 instance=ExtResource("13_wbe84")]
 position = Vector2(-684, -355)
 
-[node name="MoveCrystal" parent="." unique_id=729199269 instance=ExtResource("14_wnkrt")]
-position = Vector2(-329, -221)
-unlocks = [ExtResource("12_wnkrt"), ExtResource("15_2qkrx"), ExtResource("16_yyvl1")]
+[node name="MoveCrystalBasic" parent="." unique_id=729199269 instance=ExtResource("14_wnkrt")]
+position = Vector2(-1109, 67)
+unlocks = Array[Resource]([ExtResource("15_kymil"), ExtResource("16_efop1"), ExtResource("17_pne2h"), ExtResource("18_fxiok"), ExtResource("19_aawdh"), ExtResource("20_f38s8"), ExtResource("21_xo3uh"), ExtResource("22_bgrba"), ExtResource("23_s7hdw")])
+
+[node name="MoveCrystalAir" parent="." unique_id=2017754094 instance=ExtResource("14_wnkrt")]
+position = Vector2(-326, -221)
+unlocks = Array[Resource]([ExtResource("15_2qkrx"), ExtResource("16_yl5xe")])
+
+[node name="MoveCrystalAquatic" parent="." unique_id=1832814605 instance=ExtResource("14_wnkrt")]
+position = Vector2(404, -157)
+unlocks = Array[Resource]([ExtResource("12_wnkrt"), ExtResource("11_wnkrt"), ExtResource("16_yyvl1"), ExtResource("18_xklhv")])
+
+[node name="MoveCrystalCosmic" parent="." unique_id=1423048587 instance=ExtResource("14_wnkrt")]
+position = Vector2(-1070, -573)
+unlocks = Array[Resource]([ExtResource("19_3d4tu"), ExtResource("20_4buwl"), ExtResource("21_a6b3j"), ExtResource("22_agrjo")])
+
+[node name="MoveCrystalFairytale" parent="." unique_id=1441803094 instance=ExtResource("14_wnkrt")]
+position = Vector2(-1290, -445)
+unlocks = Array[Resource]([ExtResource("23_vaf1s")])

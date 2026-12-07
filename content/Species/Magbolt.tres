@@ -5,13 +5,18 @@
 [ext_resource type="Script" uid="uid://cv3lai601u55n" path="res://Scripts/Resource/species_resource.gd" id="2_ll305"]
 [ext_resource type="Resource" uid="uid://bquc6h8kaqktd" path="res://content/Moves/Airborne/to_the_sky!.tres" id="4_orkwf"]
 [ext_resource type="Resource" uid="uid://dlgronyfghu2h" path="res://content/Moves/Primal/shock_charge.tres" id="5_ipf54"]
+[ext_resource type="Resource" uid="uid://xueu3fby0jq6" path="res://content/Moves/Basic/snipe.tres" id="5_n0hfi"]
+[ext_resource type="Resource" uid="uid://c48xxmpnnmjmp" path="res://content/Moves/Basic/fire_blast.tres" id="6_6yrff"]
 [ext_resource type="Resource" uid="uid://0jgtjrfat7ol" path="res://content/Moves/Weather/lightning_bolt.tres" id="6_mtk68"]
 [ext_resource type="Resource" uid="uid://bhl7pl0hq3fcr" path="res://content/Moves/Basic/peck.tres" id="7_hks25"]
+[ext_resource type="Resource" uid="uid://bjqy5hhk7imvf" path="res://content/Moves/Primal/spring.tres" id="8_yhm3g"]
+[ext_resource type="Resource" uid="uid://pu3h46krxalv" path="res://content/Moves/Weather/wildfire.tres" id="10_bwfys"]
 
 [resource]
 script = ExtResource("2_ll305")
 name = "Magbolt"
 starter_moves = Array[ExtResource("1_2roc3")]([ExtResource("4_orkwf"), ExtResource("5_ipf54"), ExtResource("6_mtk68"), ExtResource("7_hks25")])
+move_pool = Array[ExtResource("1_2roc3")]([ExtResource("4_orkwf"), ExtResource("7_hks25"), ExtResource("5_n0hfi"), ExtResource("6_6yrff"), ExtResource("5_ipf54"), ExtResource("8_yhm3g"), ExtResource("6_mtk68"), ExtResource("10_bwfys")])
 base_max_hp = 35
 base_defense = 10
 base_speed = 25
