@@ -30,7 +30,10 @@ func handle_game_over(_win: bool, _escape: bool):
 	move_button_4.disabled = true
 
 func handle_chosen_move_ui(chose_move_index: int):
-	move_info.text = non_local_active_monster.moves[chose_move_index].dump_state()
+	if chose_move_index == 4:
+		move_info.text = "push self forward"
+	else:
+		move_info.text = non_local_active_monster.moves[chose_move_index].dump_state()
 
 func handle_active_monster_ui(active_monster: Monster):
 	move_info.text = ""

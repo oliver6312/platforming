@@ -3,7 +3,7 @@ extends Label
 var pop_up_size = 2.0
 var growth_duration = 0.2
 var shrink_duration = 0.5
-var disappearance_delay = 0.6
+var disappearance_delay = 1
 
 func _ready() -> void:
 	var damage_label_tween = get_tree().create_tween()

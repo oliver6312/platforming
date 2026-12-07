@@ -135,15 +135,18 @@ func get_wild_level():
 	print(enemy_level)
 
 func level_up():
-	player_level += 10
-	player_monsters["player_monster_1"].level += 10
-	player_monsters["player_monster_2"].level += 10
-	player_monsters["player_monster_3"].level += 10
-#	for resource in moves_about_to_be_unlocked:
-#		var move = Move.new()
-#		move.resource = resource
-#		if !unlocked_moves.has(move):
-#			unlocked_moves.append(move)
+	var level_up_amount: int = 5
+	player_level += level_up_amount
+	player_monsters["player_monster_1"].level += level_up_amount
+	player_monsters["player_monster_2"].level += level_up_amount
+	player_monsters["player_monster_3"].level += level_up_amount
+
+func unlock_moves(moves: Array):
+	for resource in moves:
+		var move = Move.new()
+		move.resource = resource
+		if !unlocked_moves.has(move):
+			unlocked_moves.append(move)
 
 func set_monster_hp_minimum():
 	if player_monsters["player_monster_1"].current_hp < (player_monsters["player_monster_1"].max_hp * 0.2):

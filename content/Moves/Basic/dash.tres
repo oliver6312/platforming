@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MoveResource" format=3 uid="uid://cp6htlvw42hgh"]
+
+[ext_resource type="Script" uid="uid://bsgae8faaj7p8" path="res://Scripts/Resource/move_resource.gd" id="1_40eje"]
+[ext_resource type="Script" uid="uid://lt41n0imqqrp" path="res://Scripts/Resource/TargetedEffects/targeted_effect.gd" id="2_5tq8f"]
+[ext_resource type="Script" uid="uid://cgqv0s1kwq1f5" path="res://Scripts/Resource/TargetedEffects/displace_monster.gd" id="3_5tq8f"]
+
+[sub_resource type="Resource" id="Resource_mbeyt"]
+script = ExtResource("3_5tq8f")
+push = true
+target_self = true
+metadata/_custom_type_script = "uid://cgqv0s1kwq1f5"
+
+[resource]
+script = ExtResource("1_40eje")
+name = "Dash"
+target_self_only = true
+use_effects = Array[ExtResource("2_5tq8f")]([SubResource("Resource_mbeyt")])
+metadata/_custom_type_script = "uid://bsgae8faaj7p8"

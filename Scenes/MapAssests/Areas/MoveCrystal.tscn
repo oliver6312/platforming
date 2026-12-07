@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://byxugs4xwyk0l"]
+
+[ext_resource type="Script" uid="uid://b4cjh0n82f6dw" path="res://Scripts/Areas/move_crystal.gd" id="1_5wf5g"]
+[ext_resource type="Texture2D" uid="uid://npoja8bjlyja" path="res://Sprites/Terrain/CyanCrystal.png" id="1_b2yql"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5wf5g"]
+
+[node name="MoveCrystal" type="Area2D" unique_id=729199269]
+script = ExtResource("1_5wf5g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2024072840]
+position = Vector2(0, -16)
+texture = ExtResource("1_b2yql")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=179041871]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_5wf5g")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
